@@ -9,12 +9,19 @@
  *
  * 이 어댑터는 기존 CTA 클릭 태그와의 호환을 유지한다.
  * 접수 ID 같은 매개변수가 필요한 이벤트는 contact.js에서 기존 Google tag의
- * 공용 dataLayer 명령 큐로 전송한다. 별도 config나 태그를 중복 설치하지 않는다.
+ * 공용 dataLayer 명령 큐로 전송한다. 직접 전화 링크도 같은 큐를 사용한다.
+ * 별도 config나 태그를 중복 설치하지 않는다.
  */
 (function () {
     'use strict';
 
     var SEL = '[data-ga-event^="cta_click"]';
+    var PHONE_SELECTOR = 'a[data-ga-phone-event]';
+
+    function googleTag() {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(arguments);
+    }
 
     function sendGaEvent(name) {
         if (!name || !document.body) return;
@@ -33,6 +40,11 @@
     document.addEventListener('click', function (e) {
         var t = e.target;
         if (!t || typeof t.closest !== 'function') return;
+        var phoneLink = t.closest(PHONE_SELECTOR);
+        if (phoneLink) {
+            googleTag('event', phoneLink.getAttribute('data-ga-phone-event'), { send_to: 'G-J0YYEB5M7F' });
+            return;
+        }
         if (typeof t.matches === 'function' && t.matches(SEL)) return;
         var host = t.closest(SEL);
         if (host) sendGaEvent(host.getAttribute('data-ga-event'));

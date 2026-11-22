@@ -497,6 +497,16 @@
             font-weight: 700;
         }
 
+        .price-phone-link {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            color: var(--text);
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: .2em;
+        }
+
         /* ── 사이트 공통 햄버거 메뉴 (index.html 과 동일 동작) ─────────────────
            흰 배경 페이지라 배지 농도를 index(0.55)보다 올려 0.82 로 둔다.
            흰 3선 대비: 0.55 → 3.96:1 / 0.82 → 10.14:1. 다크 테마에서는 어차피 17:1. */
@@ -765,7 +775,7 @@
             margin: 10mm;
         }
     </style>
-    <script src="/js/ga.js" defer></script>
+    <script src="/js/ga.js?v=20261123" defer></script>
     <script src="/js/contact.js?v=20261119" defer></script>
     <meta property="og:site_name" content="식수장부">
 </head>
@@ -989,6 +999,8 @@
         </details>
 
         <p class="updated">2026-11-08 기준</p>
+
+        <p>플랜이나 요금이 궁금하시면 <a class="price-phone-link" href="tel:010-5415-4415" data-ga-phone-event="cta_click_price_phone">010-5415-4415로 전화하세요</a>.</p>
 
         <footer class="sitefoot">
             <p><a href="/">식수관리시스템 소개</a> | <a data-ga-event="cta_click_price_to_hambapos" href="/hamba-pos">함바포스 프로그램</a> | <a data-ga-event="cta_click_price_to_proposal" href="/proposal">도입 제안서</a> | <a
