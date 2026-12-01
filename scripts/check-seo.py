@@ -319,7 +319,8 @@ def main():
         check(not re.search(r'50\s*명(?:을|이)?\s*(?:초과|넘)|정상\s*요금', free_text),
               f'{rel}: unwanted paid-conversion warning in free-start copy')
     free_row = re.search(r'<tr class="free50">(.*?)</tr>', (ROOT / 'price.html').read_text(encoding='utf-8'), re.S)
-    check(free_row and 'colspan="4"' in free_row.group(1), 'price.html: free row must cover every paid program, including Plus')
+    check(free_row and re.findall(r'<td\b[^>]*>', free_row.group(1)) == ['<td colspan="5">'],
+          'price.html: free row must span all five programs in one cell')
     for offer in price['offers']:
         if offer['name'] in {'Super', 'Pro', 'Plus', 'Enterprise'}:
             check(all(t in offer['description'] for t in ['50명 이하', '전부 무료', '기간 제한', '문자 QR 발송비']),
