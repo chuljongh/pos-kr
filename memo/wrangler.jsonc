@@ -1,0 +1,23 @@
+{
+  "name": "pos-work-memo",
+  "main": "worker.js",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "BOOK", "class_name": "Notebook" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Notebook"] }],
+  "routes": [
+    {
+      "pattern": "memo.work.pos.kr",
+      "custom_domain": true,
+      "zone_name": "pos.kr",
+    },
+  ],
+}
