@@ -1,10 +1,19 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fff, #242427);
+  --text: light-dark(#22221f, #f6f4ef);
+  --meta: light-dark(#595950, #c4c1bc);
+  --edge: light-dark(#deddd6, #514e52);
+  --control: light-dark(#837e78, #908d92);
+}
+body.theme-glass { color-scheme: dark; }
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
-  color: #22221f;
-  background: #faf9f6;
+  color: var(--text);
+  background: light-dark(#faf9f6, #171719);
   font:
     16px/1.55 "Malgun Gothic",
     system-ui,
@@ -20,31 +29,32 @@ select {
 button,
 select {
   cursor: pointer;
+  min-height: 44px;
 }
 button,
 select,
 input,
 textarea {
-  border: 1px solid #d9d8d2;
+  border: 1px solid var(--control);
   border-radius: 8px;
-  background: white;
+  background: var(--paper);
   padding: 8px 12px;
 }
 button:hover,
 select:hover {
-  border-color: #87847d;
+  border-color: var(--text);
 }
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #2868aa;
+  outline: 3px solid light-dark(#2868aa, #95c7ff);
   outline-offset: 2px;
 }
 header {
-  border-bottom: 1px solid #deddd7;
-  background: white;
+  border-bottom: 1px solid var(--edge);
+  background: var(--paper);
 }
 .head,
 main {
@@ -74,7 +84,7 @@ main {
 }
 .head #sync {
   margin-left: auto;
-  color: #595950;
+  color: var(--meta);
   font-size: 13px;
 }
 main {
@@ -101,14 +111,14 @@ small,
 .meta,
 .compose-actions span {
   font-size: 13px;
-  color: #625f59;
+  color: var(--meta);
 }
 .paper,
 .item,
 .entry,
 dialog {
-  background: white;
-  border: 1px solid #deddd6;
+  background: var(--paper);
+  border: 1px solid var(--edge);
   border-radius: 12px;
 }
 .paper {
@@ -136,7 +146,7 @@ dialog {
 }
 .toolbar {
   margin-top: 32px;
-  border-bottom: 1px solid #deddd6;
+  border-bottom: 1px solid var(--edge);
   padding-bottom: 14px;
 }
 .toolbar nav {
@@ -150,8 +160,8 @@ dialog {
   font-size: 14px;
 }
 .toolbar button[aria-pressed="true"] {
-  background: #ffebec;
-  color: #921a28;
+  background: light-dark(#ffebec, #492531);
+  color: light-dark(#921a28, #ffbdc2);
   font-weight: bold;
 }
 #query {
@@ -197,13 +207,13 @@ h2 {
 }
 .excerpt {
   white-space: pre-wrap;
-  color: #524f49;
+  color: var(--text);
   overflow-wrap: anywhere;
 }
 .empty {
   text-align: center;
   padding: 45px 12px;
-  color: #666;
+  color: var(--text);
 }
 .sr {
   position: absolute;
@@ -253,7 +263,7 @@ dialog textarea {
   width: auto;
 }
 .entry {
-  border-left: 3px solid #ddd;
+  border-left: 3px solid var(--control);
   padding: 10px 13px;
 }
 .entry p,
@@ -267,7 +277,7 @@ dialog textarea {
   font-size: 12px;
 }
 .link {
-  color: #195e9b;
+  color: light-dark(#195e9b, #a3cbff);
 }
 .close {
   float: right;
@@ -349,3 +359,11 @@ dialog textarea {
   font-size: 20px;
   line-height: 1;
 }
+
+button:disabled, input:disabled, select:disabled, textarea:disabled {
+  background: transparent;
+  border: 1px solid currentColor;
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+dialog { color: var(--text); }

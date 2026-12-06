@@ -1,4 +1,4 @@
-const cache = "memo-shell-v2";
+const cache = "memo-shell-v3";
 const files = [
   "/",
   "/app.js",
