@@ -74,3 +74,4 @@
   - 스크롤 트리거 페이드/슬라이드 (`.animate-fade-in`, `.animate-slide-up` 이미 정의됨 → IntersectionObserver 트리거 연결)
   - 마이크로 인터랙션 (호버 lift, CTA shimmer 등)
   - `prefers-reduced-motion: reduce` 대응 필수
+- [x] 2026-12-07 공개 가격표 개편 운영 반영 완료. 요금제별 기능, 부가 서비스 단위, 무료 이용 제목과 주석 표시 확정. [작업 기록](docs/task/2026-12-07-price-table-close.md).
