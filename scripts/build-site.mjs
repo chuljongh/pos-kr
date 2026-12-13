@@ -7,6 +7,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'public');
 const pages = ['index', 'price', 'proposal', 'cases', 'guide', 'hamba-pos', 'brochure1', 'brochure2', 'privacy', 'terms'];
 const files = pages.map(name => `${name}.html`);
+files.push('assets/samples/hamba-settlement-sample.xlsx');
 files.push('robots.txt', 'sitemap.xml', 'llms.txt', 'bb6039768bc960f80c3c91aaaeb933f1.txt');
 const asset = /\.(?:webp|png|jpe?g|gif|svg|ico|css|js)$/i;
 for (const entry of await readdir(root, { withFileTypes: true })) {
