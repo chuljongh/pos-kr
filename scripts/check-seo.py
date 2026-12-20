@@ -162,6 +162,7 @@ def main():
         check(canonicals == [url], f'{rel}: canonical mismatch')
         check(url in dates, f'{rel}: missing from sitemap')
         check(any(t == 'meta' and a.get('name') == 'description' and a.get('content') for t, a in tags), f'{rel}: missing description')
+        check(any(t == 'meta' and a.get('name') == 'twitter:card' and a.get('content') == 'summary_large_image' for t, a in tags), f'{rel}: missing twitter:card')
         check(any(t == 'link' and a.get('rel') == 'icon' and a.get('href') == '/favicon.png' for t, a in tags), f'{rel}: incorrect icon')
         check(not any(t == 'meta' and a.get('name') == 'robots' and 'noindex' in a.get('content', '') for t, a in tags), f'{rel}: unexpected noindex')
 
@@ -285,8 +286,17 @@ def main():
         'https://pos.kr/cases/kcci-gwangju',
         'https://pos.kr/cases/durimiga',
         'https://pos.kr/guide/meal-preorder',
+        'https://pos.kr/guide/qr-scanner-setup',
     ):
         check(required_url in llms_text, f'llms.txt: missing {required_url}')
+    check(llms_text.index('https://pos.kr/guide/qr-scanner-setup') < llms_text.index('## 운영 주체'),
+          'llms.txt: /guide/qr-scanner-setup should be listed under ## 페이지')
+    index_org = next(n for n in pages['index.html'].schemas[0]['@graph'] if n.get('@type') == 'Organization')
+    check(index_org.get('logo', {}).get('url') == 'https://pos.kr/favicon.png', 'index.html: Organization missing logo')
+    check(len(index_org.get('sameAs', [])) >= 3, 'index.html: Organization missing sameAs links')
+    for bc_rel in ('hamba-pos.html', 'price.html', 'proposal.html'):
+        bc_types = {n.get('@type') for n in pages[bc_rel].schemas[0]['@graph']}
+        check('BreadcrumbList' in bc_types, f'{bc_rel}: missing BreadcrumbList')
 
     guide_hub = pages['guide.html']
     guide_graph = guide_hub.schemas[0]['@graph']

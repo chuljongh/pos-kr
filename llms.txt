@@ -119,6 +119,7 @@ RFID 카드·리더기·매장 PC 구입비는 어느 플랜에서도 발생하�
 - [모바일 식권과 식수관리시스템의 차이](https://pos.kr/guide/vs-meal-voucher-apps)
 - [식수 카드 개인별 배포의 현실과 그림문자 QR](https://pos.kr/guide/individual-distribution)
 - [구내식당 식수 사전 신청 방법과 끼니별 집계](https://pos.kr/guide/meal-preorder)
+- [스마트폰 QR 스캐너 설정과 식수장부 사용법](https://pos.kr/guide/qr-scanner-setup): 실제 30초 영상, 준비물, 설정 순서, 문자 QR 또는 앱 QR 제시, 앱 QR 10분 내 1회 제한
 - [이용약관](https://pos.kr/terms)
 - [개인정보 처리 방침](https://pos.kr/privacy)
 
@@ -131,5 +132,3 @@ RFID 카드·리더기·매장 PC 구입비는 어느 플랜에서도 발생하�
 
 블루칩스 | 대표자 이미경 | 사업자등록번호 558-51-00535
 경기도 고양시 일산동구 일산로 142, 818-1호 | hi@pos.kr | 010-5415-4415
-
-- [스마트폰 QR 스캐너 설정과 식수장부 사용법](https://pos.kr/guide/qr-scanner-setup): 실제 30초 영상, 준비물, 설정 순서, 문자 QR 또는 앱 QR 제시, 앱 QR 10분 내 1회 제한
