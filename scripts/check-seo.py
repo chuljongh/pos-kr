@@ -319,12 +319,19 @@ def main():
         check(not re.search(r'50\s*명(?:을|이)?\s*(?:초과|넘)|정상\s*요금', free_text),
               f'{rel}: unwanted paid-conversion warning in free-start copy')
     free_row = re.search(r'<tr class="free50">(.*?)</tr>', (ROOT / 'price.html').read_text(encoding='utf-8'), re.S)
-    check(free_row and re.findall(r'<td\b[^>]*>', free_row.group(1)) == ['<td colspan="5">'],
-          'price.html: free row must span all five programs in one cell')
+    check(free_row and re.findall(r'<td\b[^>]*>', free_row.group(1)) == ['<td colspan="4">'],
+          'price.html: free row must span all four programs in one cell')
     for offer in price['offers']:
         if offer['name'] in {'Super', 'Pro', 'Plus', 'Enterprise'}:
             check(all(t in offer['description'] for t in ['50명 이하', '전부 무료', '기간 제한', '문자 QR 발송비']),
                   f'price.html: {offer["name"]} structured offer omits free-through-50 terms')
+    for rel in ['llms.txt', 'guide/compare-systems.html', 'guide/hamba-meal-count.html',
+                'guide/individual-distribution.html', 'guide/vs-meal-voucher-apps.html']:
+        plan_text = (ROOT / rel).read_text(encoding='utf-8')
+        check('후불 정산은 Pro' not in plan_text and 'Pro 이상에서 후불' not in plan_text and 'Pro·Plus·Enterprise에서 후불' not in plan_text,
+              f'{rel}: obsolete Pro-only postpaid statement')
+        check('1인당 월 990원' not in plan_text and '| Free |' not in plan_text,
+              f'{rel}: obsolete Free plan or 990 won add-on rate')
     super_price = int(next(o['price'] for o in price['offers'] if o['name'] == 'Super'))
     display_price = f'{super_price / 10000:g}만원'
     for file in ['hamba-pos.html', 'price.html', 'guide/compare-systems.html', 'docs/og-price-source.html']:
