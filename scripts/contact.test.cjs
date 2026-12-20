@@ -35,6 +35,15 @@ test('Accept formatted domestic and international phone numbers', async () => {
         assert.equal(result.statusCode, 200);
     }
 });
+test('Forward AI referral selections to the Google Forms source field', async () => {
+    for (const source of ['ChatGPT 추천', '기타 AI 추천']) {
+        const result = await invoke({ ...valid, source }, async (_url, options) => {
+            assert.equal(options.body.get('entry.1429359743'), source);
+            return { ok: true, text: async () => 'Your response has been recorded.' };
+        });
+        assert.equal(result.statusCode, 200);
+    }
+});
 test('Only confirmed acceptance returns success and stores the receipt with attribution', async () => {
     let calls = 0;
     const res = await invoke(valid, async (url, options) => {

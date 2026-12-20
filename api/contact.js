@@ -1,6 +1,6 @@
 const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSd_1ofOd4BDJW6Y4HrsyQyJbVeA0b7-8jDRtdwRyN-fQqfTww/formResponse?hl=en';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const SOURCES = new Set(['', '네이버 검색', '구글 검색', '유튜브 영상', '인스타그램', '카페 홍보 포스터', '손님 혹은 지인 추천', '기타']);
+const SOURCES = new Set(['', '네이버 검색', '구글 검색', '유튜브 영상', '인스타그램', '카페 홍보 포스터', '손님 혹은 지인 추천', '기타', 'ChatGPT 추천', '기타 AI 추천']);
 const clean = (value, max) => typeof value === 'string' ? value.trim().slice(0, max) : '';
 
 module.exports = async function contact(req, res) {
