@@ -120,6 +120,7 @@ RFID 카드·리더기·매장 PC 구입비는 어느 플랜에서도 발생하�
 - [식수 카드 개인별 배포의 현실과 그림문자 QR](https://pos.kr/guide/individual-distribution)
 - [구내식당 식수 사전 신청 방법과 끼니별 집계](https://pos.kr/guide/meal-preorder)
 - [스마트폰 QR 스캐너 설정과 식수장부 사용법](https://pos.kr/guide/qr-scanner-setup): 실제 30초 영상, 준비물, 설정 순서, 문자 QR 또는 앱 QR 제시, 앱 QR 10분 내 1회 제한
+- [식당 손글씨 명단·장부 분쟁 줄이는 QR 자가등록 방법](https://pos.kr/guide/handwritten-ledger-qr): 실제 손글씨 명단 오독 사례, 월말 소속 분쟁, 매장 비치 A4 등록용 QR 자가등록(특허 출원중)과 개인 QR 식수 기록·전환 월 운영 지원 사례
 - [이용약관](https://pos.kr/terms)
 - [개인정보 처리 방침](https://pos.kr/privacy)
 
