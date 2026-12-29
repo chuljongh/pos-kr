@@ -544,3 +544,27 @@
             flex-grow: 1;
         }
     
+
+        /* --- 선불충전 이용 순서 --- */
+        #charge-steps .section-header { word-break: keep-all; text-wrap: balance; }
+        .charge-video { max-width: 960px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 1.5rem; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
+        .charge-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+        .charge-heading { font-size: 2.25rem; font-weight: 700; color: #1e3a8a; text-align: center; margin: 5rem 0 2rem; }
+        .charge-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; list-style: none; padding: 0; max-width: 1120px; margin: 0 auto; }
+        .charge-row-screens { max-width: 960px; margin: 0 auto; }
+        .charge-row-pay { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .charge-row img { width: 100%; height: auto; border-radius: 1rem; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+        .charge-row h4 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.5rem; font-weight: 700; color: #111827; margin: 1.25rem 0 0.5rem; }
+        .charge-row p { font-size: 1.125rem; line-height: 1.7; color: #374151; word-break: keep-all; }
+        .charge-num { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2563eb; color: #fff; font-size: 1.125rem; display: flex; align-items: center; justify-content: center; }
+        .charge-note { max-width: 960px; margin: 4rem auto 0; padding: 1.25rem 1.5rem; background: #eff6ff; border-radius: 0.75rem; font-size: 1.125rem; line-height: 1.7; color: #1f2937; text-align: center; word-break: keep-all; text-wrap: balance; }
+        .charge-cta { display: block; width: fit-content; margin: 2rem auto 0; padding: 1rem 2.5rem; border-radius: 0.75rem; background: #2563eb; color: #fff; font-size: 1.25rem; font-weight: 700; }
+        .charge-cta:hover { background: #1d4ed8; }
+        @media (max-width: 768px) {
+            .charge-heading { font-size: 1.75rem; margin: 3.5rem 0 1.5rem; }
+            .charge-row { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -1.5rem; padding: 0 1.5rem 1.25rem; scroll-padding: 0 1.5rem; }
+            .charge-row li { flex: 0 0 82%; scroll-snap-align: start; }
+            .charge-row-screens li { flex-basis: 66%; }
+            .charge-row h4 { font-size: 1.375rem; }
+            .charge-note { margin-top: 2.5rem; text-align: left; }
+        }

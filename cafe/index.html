@@ -73,7 +73,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js" defer onerror="(function(){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js';s.defer=true;document.head.appendChild(s);}())"></script>
  
         <link rel="stylesheet" href="/css/style.min.css">
-    <link rel="stylesheet" href="/css/inline-styles.css">
+    <link rel="stylesheet" href="/css/inline-styles.css?v=20261230">
     <script src="/js/ga.js" defer></script>
 </head>
 <body>
@@ -95,6 +95,7 @@
             <li><a href="#why-adopt" class="nav-link" data-section="why-adopt"><span class="text">도입 이유</span><div class="dot"></div></a></li>
             <li><a href="#why-now" class="nav-link" data-section="why-now"><span class="text">왜 지금?</span><div class="dot"></div></a></li>
             <li><a href="#solution-detail" class="nav-link" data-section="solution-detail"><span class="text">해결 방법</span><div class="dot"></div></a></li>
+            <li><a href="#charge-steps" class="nav-link" data-section="charge-steps"><span class="text">이용 순서</span><div class="dot"></div></a></li>
             <li><a href="#effect" class="nav-link" data-section="effect"><span class="text">예상 효과</span><div class="dot"></div></a></li>
             <li><a href="#kiosk-types" class="nav-link" data-section="kiosk-types"><span class="text">키오스크</span><div class="dot"></div></a></li>
             <li><a href="#faq" class="nav-link" data-section="faq"><span class="text">FAQ</span><div class="dot"></div></a></li>
@@ -232,6 +233,71 @@
                                 </div>
                             </div>
                         </div>
+                    </section>
+
+                    <section id="charge-steps" class="solution-section">
+                        <div class="section-header">
+                            <h2 class="section-title">충전은 간편하게, 사용은 자유롭게</h2>
+                            <p class="section-subtitle">선불권 충전부터 결제까지, 90초 영상으로 확인하세요.</p>
+                        </div>
+                        <div class="charge-video">
+                            <iframe src="https://www.youtube.com/embed/RIAbARkBQWw" title="기프트코인 선불권 키오스크 시연 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        </div>
+
+                        <h3 class="charge-heading">충전하기</h3>
+                        <ol class="charge-row charge-row-screens">
+                            <li>
+                                <img src="/images/main/charge_1_home.webp" alt="첫 화면 아래에 알뜰결제 충전하기 버튼이 있는 키오스크" loading="lazy" decoding="async" width="580" height="960">
+                                <h4><span class="charge-num">1</span>충전하기 누르기</h4>
+                                <p>첫 화면에서 '알뜰결제 충전하기'를 누릅니다.</p>
+                            </li>
+                            <li>
+                                <img src="/images/main/charge_2_amount.webp" alt="충전 금액 100,000원을 고른 키오스크 화면" loading="lazy" decoding="async" width="580" height="960">
+                                <h4><span class="charge-num">2</span>금액 고르기</h4>
+                                <p>충전할 금액을 고릅니다.</p>
+                            </li>
+                            <li>
+                                <img src="/images/main/charge_3_method.webp" alt="전화번호, 앱QR, QR 인쇄 중 충전금 받는 방법을 고르는 키오스크 화면" loading="lazy" decoding="async" width="580" height="960">
+                                <h4><span class="charge-num">3</span>받는 방법 고르기</h4>
+                                <p>전화번호, 앱QR, QR 인쇄 중에 고릅니다.</p>
+                            </li>
+                        </ol>
+
+                        <h3 class="charge-heading">받는 방법은 세 가지</h3>
+                        <ul class="charge-row">
+                            <li>
+                                <img src="/images/main/charge_phone.webp" alt="휴대폰 번호를 입력하는 키오스크 화면" loading="lazy" decoding="async" width="750" height="672">
+                                <h4>전화번호</h4>
+                                <p>휴대폰 번호를 넣고 카드로 결제하면, 매장이 정한 보너스까지 한 번에 충전됩니다.</p>
+                            </li>
+                            <li>
+                                <img src="/images/main/charge_appqr.webp" alt="기프트코인 앱의 내 QR을 키오스크 스캐너에 보여 주는 모습" loading="lazy" decoding="async" width="1080" height="968">
+                                <h4>앱QR</h4>
+                                <p>번호를 넣지 않고, 앱의 내 QR을 읽힌 뒤 카드로 결제합니다.</p>
+                            </li>
+                            <li>
+                                <img src="/images/main/charge_print.webp" alt="충전 금액을 쿠폰 11장으로 나누는 키오스크 화면" loading="lazy" decoding="async" width="750" height="672">
+                                <h4>QR 인쇄</h4>
+                                <p>앱이 없어도 됩니다. 나눌 장수를 정하고 카드로 결제하면 종이 QR이 나와 한 장씩 나눠 줄 수 있습니다.</p>
+                            </li>
+                        </ul>
+
+                        <h3 class="charge-heading">결제하기</h3>
+                        <ul class="charge-row charge-row-pay">
+                            <li>
+                                <img src="/images/main/pay_appqr.webp" alt="9,900원 결제가 끝나고 앱 잔액이 97,100원으로 표시된 화면" loading="lazy" decoding="async" width="1225" height="689">
+                                <h4>앱QR로 결제</h4>
+                                <p>주문할 때 결제수단에서 Giftcoin을 누르고 앱QR을 보여 주면 잔액에서 바로 결제됩니다.</p>
+                            </li>
+                            <li>
+                                <img src="/images/main/pay_paperqr.webp" alt="9,090원 종이 QR로 4,500원을 결제하고 4,590원이 남은 모습" loading="lazy" decoding="async" width="1442" height="811">
+                                <h4>종이 QR로 결제</h4>
+                                <p>남은 금액은 같은 QR로 또 쓰거나, 앱으로 합쳐서 사용할 수 있습니다.</p>
+                            </li>
+                        </ul>
+
+                        <p class="charge-note">화면은 예시이며, 키오스크 기종에 따라 지원 기능과 화면이 다를 수 있습니다. QR 인쇄 지원 여부는 상담 시 확인해 주세요.</p>
+                        <a href="#contact" class="charge-cta" data-ga-event="cta_click_charge_steps_contact">우리 매장에 맞는지 문의하기</a>
                     </section>
 
                     <section id="effect" class="solution-section bg-gray-50">
