@@ -1,13 +1,4 @@
 *{box-sizing:border-box}
-#shareOptions{width:min(92vw,380px);max-height:90svh;padding:24px;border:1px solid #eadbc5;border-radius:20px;text-align:center;background:#fffdf8;color:#3a241d}
-#shareOptions::backdrop{background:#28110a80}
-#shareOptions form button{position:absolute;right:8px;top:6px;width:42px;height:42px;font-size:26px}
-#shareOptions h2{display:block;margin:0 0 12px;font-size:20px}
-#shareOptions .sendMethods{display:flex;gap:8px}
-#shareOptions .sendMethods a{font-size:14px;padding-inline:2px}
-#shareOptions p{margin:14px 0;font-size:14px;color:#745343}
-#shareOptions .primary,#shareOptions .secondary{margin-top:10px;padding:10px;font-size:16px}
-#qr{width:auto;max-width:100%;aspect-ratio:1;margin:8px auto 0;image-rendering:pixelated}
 [hidden]{display:none!important}
 body{margin:0;min-height:100svh;display:grid;align-content:center;color:#3a241d;font:16px/1.55 "Pretendard","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;background:radial-gradient(ellipse at 50% 50%,#fffdf5 25%,#f9eedb)}
 main{width:min(1050px,94%);margin:32px auto;display:grid;grid-template-columns:1.12fr 1fr;gap:6%;align-items:center}

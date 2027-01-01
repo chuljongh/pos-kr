@@ -93,7 +93,7 @@ function createCard() {
     automatic = true;
     refresh();
   };
-  let shareText, phoneUrl;
+  let shareText;
   form.onsubmit = e => {
     e.preventDefault();
     const from = sender.value.trim(), to = recipient.value.trim();
@@ -101,7 +101,6 @@ function createCard() {
     if (selected.length !== 3) return $('error').textContent = '고명 세 가지를 골라주세요.';
     refresh();
     const url = link('bok-gift',[from,to,selected,note.value.trim()]);
-    phoneUrl = page('bok').href + '#send=' + new URL(url).hash.slice(1);
     const message = greeting(to) + ' 새해 떡국이 도착했어요\n\n' + note.value.trim() + '\n\n' + from + ' 드림';
     shareText = message + '\n\n' + url;
     $('preview').href = url;
@@ -130,43 +129,24 @@ function createCard() {
     }
   }
   $('copy').onclick = copyMessage;
-  const options = $('shareOptions');
-  const mobile = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const desktopQR = !mobile && typeof qrcode === 'function';
   let sharing = false;
-  $('copyFromDialog').onclick = () => { options.close(); return copyMessage(); };
-  function openOptions() {
-    if (options.open) return;
-    const body = encodeURIComponent(shareText);
-    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
-    $('sms').href = (ios ? 'sms:&body=' : 'sms:?body=') + body;
-    $('mail').href = 'mailto:?subject=' + encodeURIComponent(shareText.split('\n')[0]) + '&body=' + body;
-    $('phoneShare').hidden = true;
-    $('deviceShare').hidden = !navigator.share;
-    options.showModal();
-    if (desktopQR) {
-      const qr = qrcode(0,'M');
-      qr.addData(phoneUrl);
-      qr.make();
-      const modules = qr.getModuleCount() + 8;
-      $('qr').src = qr.createDataURL(Math.max(3,Math.floor(330/modules)));
-      $('phoneShare').hidden = false;
-    }
-  }
-  async function shareWithDevice() {
+  $('share').onclick = async () => {
     if (sharing) return;
+    const status = $('status');
+    if (typeof navigator.share !== 'function') {
+      status.textContent = '이 브라우저에서는 공유창을 열 수 없어요. 복사하기를 이용해 주세요.';
+      return;
+    }
     sharing = true;
-    try { await navigator.share({text:shareText}); }
-    catch (err) {
-      if (err.name !== 'AbortError') {
-        openOptions();
-        $('deviceShare').hidden = true;
-      }
-    } finally { sharing = false; }
-  }
-  $('deviceShare').onclick = shareWithDevice;
-  $('share').onclick = () => desktopQR || !navigator.share ? openOptions() : shareWithDevice();
+    status.textContent = '';
+    try {
+      await navigator.share({text:shareText});
+    } catch (err) {
+      if (err.name !== 'AbortError') status.textContent = '공유창을 열지 못했어요. 복사하기를 이용해 주세요.';
+    } finally {
+      sharing = false;
+    }
+  };
   if (transfer) form.requestSubmit();
 }
 
