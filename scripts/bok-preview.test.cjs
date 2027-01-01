@@ -92,6 +92,14 @@ test('share and copy send the same greeting followed by one working link', async
   await elements.share.onclick();
   assert.equal(opened, 2);
   assert.equal(copied, null);
+  let finish, calls = 0;
+  sandbox.navigator.share = () => new Promise(resolve => { calls++; finish = resolve; });
+  const pending = elements.share.onclick();
+  await elements.share.onclick();
+  assert.equal(calls, 1);
+  finish();
+  await pending;
+  assert.equal(opened, 2);
   sandbox.location = new URL('https://pos.kr/bok#send=' + sandbox.location.hash.slice(1));
   elements.maker.requestSubmit = () => elements.maker.onsubmit({preventDefault() {}});
   vm.runInNewContext(source,{...sandbox});

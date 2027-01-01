@@ -27,3 +27,6 @@ a3807ee 배포 두 건 성공. 운영 제작 주소와 새 수신 링크 이름�
 6d6fff5 push 완료. ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/BDGKy5XybYqYKgtSSzNuEoC53gZ6"] ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/CbJaAwU3HruA9Gz6BzWq4j5VF6er"]
 6d6fff5 Vercel 두 건 성공. 운영 제작 HTML·JS 일치, 완성 화면 공유하기와 복사하기 및 본문 확인. 실기기 발송 미실시.
 후속 수정. 오르카 navigator.share 미지원 확인. 공유 실패 시 자동 복사를 제거하고 기기 공유 또는 휴대폰 QR·문자·메일 선택창으로 구분. 운영 반영 예정.
+d308742 push 완료. ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/H6ZZPB6wydyJnWHSiCRQrXEg7fiC"] ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/9F1qe4TN6newm7vr38Ax4nnibY5w"] 사용자 요청으로 Claude와 Gemini 독립 사용성 검증 진행.
+d308742 운영 배포 2건 성공. 실제 오르카 선택창·QR 생성, QR 대상 주소로 공유 상태 복원 확인. 모의 기기 공유 1건, 자동 복사 0건. Claude ctx_f6d7b8e481f1, Gemini ctx_ca8136da336f 교차검증 요청.
+Claude 교차검증 후 중복 기기 공유 요청 차단, PC 앱 선택과 QR 병행, QR 확대 검증. 운영 반영 예정. Gemini 응답 대기.

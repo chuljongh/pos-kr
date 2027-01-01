@@ -131,27 +131,42 @@ function createCard() {
   }
   $('copy').onclick = copyMessage;
   const options = $('shareOptions');
+  const mobile = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const desktopQR = !mobile && typeof qrcode === 'function';
+  let sharing = false;
   $('copyFromDialog').onclick = () => { options.close(); return copyMessage(); };
   function openOptions() {
+    if (options.open) return;
     const body = encodeURIComponent(shareText);
     const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
     $('sms').href = (ios ? 'sms:&body=' : 'sms:?body=') + body;
     $('mail').href = 'mailto:?subject=' + encodeURIComponent(shareText.split('\n')[0]) + '&body=' + body;
     $('phoneShare').hidden = true;
+    $('deviceShare').hidden = !navigator.share;
     options.showModal();
-    if (typeof qrcode === 'function' && !/Android|iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    if (desktopQR) {
       const qr = qrcode(0,'M');
       qr.addData(phoneUrl);
       qr.make();
-      $('qr').src = qr.createDataURL(5);
+      const modules = qr.getModuleCount() + 8;
+      $('qr').src = qr.createDataURL(Math.max(3,Math.floor(330/modules)));
       $('phoneShare').hidden = false;
     }
   }
-  $('share').onclick = async () => {
-    if (!navigator.share) return openOptions();
+  async function shareWithDevice() {
+    if (sharing) return;
+    sharing = true;
     try { await navigator.share({text:shareText}); }
-    catch (err) { if (err.name !== 'AbortError') openOptions(); }
-  };
+    catch (err) {
+      if (err.name !== 'AbortError') {
+        openOptions();
+        $('deviceShare').hidden = true;
+      }
+    } finally { sharing = false; }
+  }
+  $('deviceShare').onclick = shareWithDevice;
+  $('share').onclick = () => desktopQR || !navigator.share ? openOptions() : shareWithDevice();
   if (transfer) form.requestSubmit();
 }
 
