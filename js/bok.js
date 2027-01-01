@@ -115,6 +115,43 @@ function createCard() {
   };
 }
 
+function scoop(index) {
+  const spoon = $('spoon'), bite = $('bite'), ripple = $('ripple');
+  const duration = 1950;
+  const reach = [0, 6, -4][index];
+  for (const el of [spoon, bite, ripple]) {
+    el.getAnimations().forEach(animation => animation.cancel());
+  }
+  // Track the spoon bowl. Dip across the surface, level out and lift towards the viewer.
+  const poses = [
+    [0,   76,  31,  17, .89, 0],
+    [.12, 50,  -6,   0, .95, 1],
+    [.23, 25,  -2, -14, .98, 1],
+    [.32, 12,  12, -24, .96, 1],
+    [.40,  2,  15, -22, .95, 1],
+    [.48, -5,  12, -17, .98, 1],
+    [.58, -9,   0, -14, 1.02,1],
+    [.70, -8, -22, -12, 1.08,1],
+    [.81, -3, -45, -10, 1.14,1],
+    [.91,  5, -62, -11, 1.18,.8],
+    [1,   14, -75, -12, 1.2, 0]
+  ];
+  const timing = {duration,easing:'cubic-bezier(.35,0,.42,1)'};
+  spoon.animate(poses.map(([offset,x,y,angle,size,opacity]) => ({
+    offset, opacity,
+    transform:'translate('+(x+reach)+'%,'+y+'%) rotate('+angle+'deg) scale('+size+')'
+  })),timing);
+  // Only the lower edge of the spoon passes under the broth.
+  spoon.animate([.23,.38,.5].map(offset => ({
+    offset,clipPath:offset === .38 ? 'polygon(0 28%,38% 54%,100% 100%,100% 0,0 0)' :
+      'polygon(0 100%,38% 100%,100% 100%,100% 0,0 0)'
+  })),timing);
+  bite.animate([{opacity:0},{opacity:0,offset:.37},{opacity:1,offset:.47},{opacity:1}],
+    timing);
+  ripple.animate([{opacity:0,transform:'scale(.45)'},{opacity:.9,offset:.24},
+    {opacity:0,transform:'scale(1.6)'}],{duration:760,delay:590,easing:'ease-out'});
+}
+
 function openCard() {
   $('again').href = page('bok');
   if (!card) {
@@ -165,17 +202,10 @@ function openCard() {
       $('wish').textContent = icon + ' ' + name + ' 한 숟갈 · ' + meaning;
       $('letter').textContent = wish + '!';
       if (!reduced.matches) {
-        const spoon = $('spoon');
-        spoon.getAnimations().forEach(animation => animation.cancel());
-        spoon.animate([
-          {transform:'translate(56%,35%) rotate(14deg)',opacity:0},
-          {transform:'translate(0,12%) rotate(6deg)',opacity:1,offset:.34},
-          {transform:'translate(-6%,-25%) rotate(-8deg)',opacity:1,offset:.69},
-          {transform:'translate(6%,-57%) rotate(-12deg)',opacity:0}
-        ],{duration:1050,easing:'ease-in-out'});
+        scoop(step);
         for (const el of [$('wish'),$('letter')]) {
           el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],
-            {duration:450,delay:320,fill:'backwards'});
+            {duration:450,delay:820,fill:'backwards'});
         }
       }
     } else {
@@ -191,7 +221,7 @@ function openCard() {
     const shift = top - art.getBoundingClientRect().top;
     if (shift && !reduced.matches) {
       art.parentElement.animate([{transform:'translateY(' + shift + 'px)'},{transform:'none'}],
-        {duration:420,easing:'ease-out'});
+        {duration:420,easing:'ease-out'}).onfinish = () => art.dispatchEvent(new Event('settled'));
     }
   }
 }

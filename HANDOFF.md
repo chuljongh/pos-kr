@@ -8,3 +8,6 @@ pos-kr / porcupinefish / chuljongh/new-year-greeting-promo / 50e8602
 08ef149 origin/main 반영. Vercel pos-kr 7BKpVecZ2bp4fwMosqXHCFCeCcGy, pos-kr-cafe 3EZwmPcKAtp1qqaEj3hAm9hpxhLp 접수.
 08ef149 Vercel 두 배포 성공. 운영 파일 7개 일치, 예시 링크에서 뚜껑, 김 움직임, 고명별 덕담 자동 재생 확인.
 후속 요청. 김 대비와 속도 강화, 받는 사람 님께 표기, 첫 숟갈부터 놓인 숟가락 숨김. 기존 제작/수신 흐름 검증 후 운영 반영.
+cf1c61f origin/main 푸시. Vercel pos-kr F2hQDWWCcNvm4RVPydVdN2mcZFV5, pos-kr-cafe BpAtSYzDGvhfjcQvgbcivdh1c1J4 접수.
+cf1c61f 운영 배포 두 건 성공. 6개 공개 파일 일치, 이태아 님께와 자동 재생 전후 숟가락 숨김, 김 대비 확인.
+후속 연출 요청. 김을 화면 상단까지 확장하고 숟가락에 국물 입수와 떡 뜨기, 들어 올리는 곡선 동작 추가. 수신 및 제작 화면 확인 후 운영 반영.

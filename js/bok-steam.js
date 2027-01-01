@@ -3,13 +3,30 @@
   const art = document.querySelector('.art');
   const lid = document.getElementById('lid');
   const canvas = document.createElement('canvas');
-  canvas.width = 960;
-  canvas.height = 448;
   canvas.setAttribute('aria-hidden', 'true');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   art.append(canvas);
-  ctx.scale(2, 2);
+  // Keep the broth at the same coordinates while extending the plume to the viewport edge.
+  let ceiling;
+  function resize() {
+    const box = art.getBoundingClientRect();
+    if (!box.width) return;
+    const unit = box.width / 480;
+    const height = Math.max(260 * unit, box.top + box.height * .6 + 16);
+    ceiling = 224 - height / unit;
+    const scale = Math.min(2, unit * devicePixelRatio);
+    canvas.style.height = height + 'px';
+    canvas.width = Math.round(720 * scale);
+    canvas.height = Math.round((224 - ceiling) * scale);
+    ctx.setTransform(scale,0,0,scale,120*scale,-ceiling*scale);
+  }
+  resize();
+  const observer = new ResizeObserver(resize);
+  observer.observe(document.body);
+  observer.observe(art.parentElement);
+  window.addEventListener('resize',resize);
+  art.addEventListener('settled',resize);
 
   // Reuse a soft puff for the widening, translucent edges of each plume.
   const puff = document.createElement('canvas');
@@ -25,17 +42,20 @@
   const sources = [[146,139,2.6],[195,128,3.2],[241,150,2.9],[287,118,2.4],[334,145,3.1]];
   function plume(x, y, speed, t) {
     const phase = t * speed + x;
-    for (let i = 0; i < 72; i++) {
-      const h = i / 72;
-      const wave = phase - h * 8;
-      const drift = (5 + 14*h) * Math.sin(wave) + 13*h * Math.sin(phase*.54 - h*5);
-      const radius = (12 + 30*h) * (1 + .2*Math.sin(wave*1.4));
-      const fade = Math.min(1, (1-h)*4);
-      const density = Math.sin(Math.PI*h) * (.72 + .28*Math.cos(wave)) * fade;
-      ctx.globalAlpha = .18 * density * (1 - .45*h);
-      ctx.drawImage(puff, x+drift-radius, y*(1-h)-radius, radius*2, radius*2);
-      ctx.globalAlpha = .48 * density;
-      ctx.drawImage(puff, x+drift-radius*.42, y*(1-h)-8, radius*.84, 16);
+    const travel = y - ceiling;
+    for (let d = 0; d < travel; d += 2 + d*.014) {
+      const h = d / travel;
+      const wave = phase - 5*Math.log1p(d/75);
+      const spread = Math.min(1, d/240);
+      const drift = (x-240)*h + (5+32*spread)*Math.sin(wave) + 42*h*Math.sin(phase*.55-h*5);
+      const radius = (12+27*spread+54*h) * (1+.22*Math.sin(wave*1.4));
+      const density = Math.min(1,d/46) * Math.pow(1-h,1.55) * (.72+.28*Math.cos(wave));
+      const center = x + drift;
+      ctx.globalAlpha = .16 * density;
+      ctx.drawImage(puff,center-radius,y-d-radius,radius*2,radius*2);
+      ctx.globalAlpha = .52 * density;
+      const core = radius * (.37+.1*h);
+      ctx.drawImage(puff,center-core,y-d-core,core*2,core*2);
     }
   }
   function shimmer(x, y, phase) {
@@ -54,7 +74,7 @@
     if (now - last < 40) return;
     last = now;
     const t = now / 1000;
-    ctx.clearRect(0,0,480,224);
+    ctx.clearRect(-120,ceiling,720,224-ceiling);
     shimmer(151,155,t*.53);
     shimmer(304,168,t*.62+.5);
     shimmer(342,123,t*.47+.3);
@@ -62,7 +82,7 @@
   }
   function sync() {
     cancelAnimationFrame(frame);
-    ctx.clearRect(0,0,480,224);
+    ctx.clearRect(-120,ceiling,720,224-ceiling);
     if (document.hidden || reduced.matches || (lid && !lid.classList.contains('open'))) return;
     frame = requestAnimationFrame(paint);
   }
