@@ -8,6 +8,9 @@ header,footer,#ready{text-align:center}
 h1,h2,p{margin:0}
 h1{font:900 clamp(38px,5vw,64px)/1.3 "Batang","바탕",serif;letter-spacing:-.065em;margin:12px auto 6px}
 header p{color:#745343}
+.bokTotal{margin:10px auto 6px;font-size:15px;color:#784935;line-height:30px}
+.bokTotal strong{display:inline-block;min-width:1ch;margin:0 3px;color:#ae3020;font:bold 24px/1.2 Georgia,serif;font-variant-numeric:tabular-nums}
+.bokTotal span{position:absolute;margin-left:7px;font-weight:bold;color:#ae3020}
 .art{position:relative;margin:8px auto 0;width:100%}
 img{width:100%;display:block;aspect-ratio:1.5}
 section{background:#fffdf8;border:1px solid #e8d7ba;box-shadow:0 12px 42px #6d3c1910;border-radius:24px;padding:32px}
