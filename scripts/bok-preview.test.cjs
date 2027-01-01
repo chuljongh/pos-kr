@@ -41,7 +41,7 @@ test('names cannot change the HTML structure', () => {
   assert.ok(!html.includes('<b>'));
 });
 
-test('share and copy send the same greeting followed by one working link', async () => {
+test('native sharing uses title and URL, copy keeps the entire message and link', async () => {
   const source = readFileSync(require.resolve('../js/bok.js'), 'utf8');
   const elements = {};
   function element() {
@@ -70,8 +70,8 @@ test('share and copy send the same greeting followed by one working link', async
     const url = elements.preview.href;
     assert.equal(copied, text + '\n\n' + url);
     await elements.share.onclick();
-    assert.equal(shared.text, copied);
-    assert.equal(shared.url, undefined);
+    assert.equal(elements.share.hidden, false);
+    assert.deepEqual({...shared}, {title: '별님께 새해 떡국이 도착했어요', url});
     sandbox.location = new URL(url);
     assert.equal(vm.runInNewContext('readCard().note',sandbox), elements.note.value);
     assert.ok(render(sandbox.location.searchParams.get('to')).includes('<title>별님께 새해 떡국이 도착했어요</title>'));
@@ -79,10 +79,12 @@ test('share and copy send the same greeting followed by one working link', async
   }
   copied = null;
   sandbox.navigator.share = undefined;
+  elements.maker.onsubmit({preventDefault() {}});
+  assert.equal(elements.share.hidden, true);
   await elements.share.onclick();
-  assert.match(elements.status.textContent, /이 브라우저/);
   assert.equal(copied, null);
   sandbox.navigator.share = async () => { throw new Error('unavailable'); };
+  elements.maker.onsubmit({preventDefault() {}});
   await elements.share.onclick();
   assert.match(elements.status.textContent, /열지 못했어요/);
   sandbox.navigator.share = async () => { throw {name:'AbortError'}; };
@@ -100,5 +102,5 @@ test('share and copy send the same greeting followed by one working link', async
   sandbox.location = new URL('https://pos.kr/bok#send=' + sandbox.location.hash.slice(1));
   elements.maker.requestSubmit = () => elements.maker.onsubmit({preventDefault() {}});
   vm.runInNewContext(source,{...sandbox});
-  assert.equal(elements.summary.textContent + '\n\n' + elements.preview.href,shared.text);
+  assert.equal(elements.preview.href,shared.url);
 });

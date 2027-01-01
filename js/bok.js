@@ -93,7 +93,7 @@ function createCard() {
     automatic = true;
     refresh();
   };
-  let shareText;
+  let shareData, copyText;
   form.onsubmit = e => {
     e.preventDefault();
     const from = sender.value.trim(), to = recipient.value.trim();
@@ -101,15 +101,18 @@ function createCard() {
     if (selected.length !== 3) return $('error').textContent = '고명 세 가지를 골라주세요.';
     refresh();
     const url = link('bok-gift',[from,to,selected,note.value.trim()]);
-    const message = greeting(to) + ' 새해 떡국이 도착했어요\n\n' + note.value.trim() + '\n\n' + from + ' 드림';
-    shareText = message + '\n\n' + url;
+    const title = greeting(to) + ' 새해 떡국이 도착했어요';
+    const message = title + '\n\n' + note.value.trim() + '\n\n' + from + ' 드림';
+    shareData = {title, url};
+    copyText = message + '\n\n' + url;
     $('preview').href = url;
     $('summary').textContent = message;
     form.hidden = true;
     $('ready').hidden = false;
     $('ready').querySelector('h2').focus();
     $('copyText').hidden = true;
-    $('status').textContent = '인사말 아래에 연하장 링크가 함께 들어가요.';
+    $('status').textContent = '복사하면 인사말 아래에 연하장 링크가 함께 들어가요.';
+    $('share').hidden = typeof navigator.share !== 'function';
     if (location.protocol === 'file:') {
       $('copy').hidden = $('share').hidden = true;
       $('status').textContent = '로컬 미리보기입니다. 배포 후 링크를 공유할 수 있어요.';
@@ -119,10 +122,10 @@ function createCard() {
   async function copyMessage() {
     $('copyText').hidden = true;
     try {
-      await navigator.clipboard.writeText(shareText);
+      await navigator.clipboard.writeText(copyText);
       $('status').textContent = '복사했어요. 문자나 카카오톡에 붙여넣으세요.';
     } catch {
-      $('copyText').value = shareText;
+      $('copyText').value = copyText;
       $('copyText').hidden = false;
       $('copyText').select();
       $('status').textContent = '선택된 내용을 복사해 보내세요.';
@@ -131,16 +134,12 @@ function createCard() {
   $('copy').onclick = copyMessage;
   let sharing = false;
   $('share').onclick = async () => {
-    if (sharing) return;
+    if (sharing || $('share').hidden) return;
     const status = $('status');
-    if (typeof navigator.share !== 'function') {
-      status.textContent = '이 브라우저에서는 공유창을 열 수 없어요. 복사하기를 이용해 주세요.';
-      return;
-    }
     sharing = true;
     status.textContent = '';
     try {
-      await navigator.share({text:shareText});
+      await navigator.share(shareData);
     } catch (err) {
       if (err.name !== 'AbortError') status.textContent = '공유창을 열지 못했어요. 복사하기를 이용해 주세요.';
     } finally {

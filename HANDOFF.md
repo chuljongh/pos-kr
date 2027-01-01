@@ -1,4 +1,5 @@
 # 2027-01-01 새해 복 한 그릇
+사용자 요청에 따라 최초 834ef07의 제목·URL 공유 방식과 미지원 기기 숨김 복원. 개인화 제목 및 별도 복사 유지. 테스트 후 운영 반영 예정.
 후속 요청. 공유하기와 복사하기 2개로 통합하고 양쪽 모두 인사말 뒤에 링크를 기본 포함. 테스트 후 origin/main 반영 예정.
 문자 링크 미리보기 제목 개인화 요청. 받는 분 호칭만 서버에서 렌더링하고 본문·발신인은 fragment 유지. 기존 링크 호환 확인 후 origin/main 운영 반영 예정.
 사용자 배포 요청. origin/main 푸시로 기존 Vercel 운영 배포 후 https://pos.kr/bok 확인 예정.
@@ -33,3 +34,6 @@ Claude 교차검증 후 중복 기기 공유 요청 차단, PC 앱 선택과 QR 
 0ab8c08 push 완료. ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/7cnNGrVPB9GXk5jfc43Z5FdmhtWT"] ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/AEbYk6yR1kcHMvBebg2u3cUSqoaq"]
 0ab8c08 운영 HTML 일치 및 오르카 공유 선택창 확인. ["Vercel – pos-kr","success"] ["Vercel – pos-kr-cafe","success"]
 사용자 최종 요청. 중간 선택창과 QR·문자·메일 제거. 공유는 기기 기본 공유창 직접 호출만, 복사는 별도. 검증 후 운영 반영.
+e074996 push 완료. ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/DVc39JT7fX9KmKYUBH6HWTSVgaDA"] ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/8B8n3GkBj3V9bZpU5mgTqDcua7hQ"]
+e074996 양쪽 Vercel 성공. 운영 HTML 일치. Gemini v9 보고 수신. 이전 선택창 관련 문제는 제거. 공유 중복·취소 모의 검사, 미지원 안내 확인. 실기기 전송 미실시.
+첫 조회 구버전 캐시 후 재조회 v11 공개 HTML·JS 일치 및 재검증.
