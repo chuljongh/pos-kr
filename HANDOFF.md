@@ -5,3 +5,6 @@ pos-kr / porcupinefish / chuljongh/new-year-greeting-promo / 50e8602
 834ef07 origin/main push 완료. Vercel pos-kr FF4uAhDCefcDy4Xny9WCTJFyTBub, pos-kr-cafe E6PvZMAQNFg6MrURhTyYvbr5dpbX 접수.
 운영 배포 2건 success. pos.kr/bok 제작, 공유 URL 열기, 덕담 세 가지, 브랜드 비표시, 답례 이름 교환 확인. 카카오톡 실전송 미실시.
 2027-01-01 후속 요청. 제작과 수신 화면 떡국에 김, 온기 효과를 추가하고 기존 연하장 동작 검증 후 운영 반영.
+08ef149 origin/main 반영. Vercel pos-kr 7BKpVecZ2bp4fwMosqXHCFCeCcGy, pos-kr-cafe 3EZwmPcKAtp1qqaEj3hAm9hpxhLp 접수.
+08ef149 Vercel 두 배포 성공. 운영 파일 7개 일치, 예시 링크에서 뚜껑, 김 움직임, 고명별 덕담 자동 재생 확인.
+후속 요청. 김 대비와 속도 강화, 받는 사람 님께 표기, 첫 숟갈부터 놓인 숟가락 숨김. 기존 제작/수신 흐름 검증 후 운영 반영.

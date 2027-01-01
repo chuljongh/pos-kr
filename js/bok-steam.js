@@ -22,19 +22,20 @@
   brush.fillStyle = mist;
   brush.fillRect(0,0,96,96);
 
-  const sources = [[149,139,1.55],[201,128,1.94],[246,150,1.7],[287,118,1.42],[326,145,1.83]];
+  const sources = [[146,139,2.6],[195,128,3.2],[241,150,2.9],[287,118,2.4],[334,145,3.1]];
   function plume(x, y, speed, t) {
     const phase = t * speed + x;
     for (let i = 0; i < 72; i++) {
       const h = i / 72;
       const wave = phase - h * 8;
       const drift = (5 + 14*h) * Math.sin(wave) + 13*h * Math.sin(phase*.54 - h*5);
-      const radius = (9 + 26*h) * (1 + .2*Math.sin(wave*1.4));
-      const density = Math.sin(Math.PI*h) * (.72 + .28*Math.cos(wave));
-      ctx.globalAlpha = .16 * density * (1 - .55*h);
+      const radius = (12 + 30*h) * (1 + .2*Math.sin(wave*1.4));
+      const fade = Math.min(1, (1-h)*4);
+      const density = Math.sin(Math.PI*h) * (.72 + .28*Math.cos(wave)) * fade;
+      ctx.globalAlpha = .18 * density * (1 - .45*h);
       ctx.drawImage(puff, x+drift-radius, y*(1-h)-radius, radius*2, radius*2);
-      ctx.globalAlpha = .25 * density;
-      ctx.drawImage(puff, x+drift-radius*.32, y*(1-h)-6, radius*.64, 12);
+      ctx.globalAlpha = .48 * density;
+      ctx.drawImage(puff, x+drift-radius*.42, y*(1-h)-8, radius*.84, 16);
     }
   }
   function shimmer(x, y, phase) {

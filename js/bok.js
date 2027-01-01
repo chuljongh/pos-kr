@@ -27,6 +27,10 @@ function readCard() {
   } catch { return; }
 }
 window.addEventListener('hashchange', () => location.reload());
+function greeting(name) {
+  const person = name.replace(/께$/, '').trim() || name;
+  return person + (person.endsWith('님') ? '께' : ' 님께');
+}
 const card = readCard();
 if ($('maker')) createCard();
 else openCard();
@@ -82,7 +86,7 @@ function createCard() {
     refresh();
     url = link('bok-gift',[from,to,selected,note.value.trim()]);
     $('preview').href = $('url').value = url;
-    $('summary').textContent = to + '께\n' + note.value + '\n' + from + ' 드림';
+    $('summary').textContent = greeting(to) + '\n' + note.value + '\n' + from + ' 드림';
     form.hidden = true;
     $('ready').hidden = false;
     $('ready').querySelector('h2').focus();
@@ -119,8 +123,8 @@ function openCard() {
     return;
   }
   const {from,to,ids,note} = card;
-  $('title').textContent = to + '께';
-  $('message').textContent = from + ' 님이 떡국을 끓였어요.';
+  $('title').textContent = greeting(to);
+  $('message').textContent = from + (from.endsWith('님') ? '' : ' 님') + '이 떡국을 끓였어요.';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   $('lid').onclick = () => { $('eat').focus({preventScroll:true}); $('eat').click(); };
   const eat = $('eat'), play = $('play');
@@ -156,6 +160,7 @@ function openCard() {
       }
     }
     else if (step < 3) {
+      $('resting-spoon').hidden = true;
       const [icon,name,meaning,wish] = toppings[ids[step]];
       $('wish').textContent = icon + ' ' + name + ' 한 숟갈 · ' + meaning;
       $('letter').textContent = wish + '!';
