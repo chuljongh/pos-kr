@@ -77,4 +77,23 @@ test('share and copy send the same greeting followed by one working link', async
     assert.ok(render(sandbox.location.searchParams.get('to')).includes('<title>별님께 새해 떡국이 도착했어요</title>'));
     elements.preset.onclick();
   }
+  let opened = 0;
+  elements.shareOptions.showModal = () => opened++;
+  copied = null;
+  sandbox.navigator.share = undefined;
+  await elements.share.onclick();
+  assert.equal(opened, 1);
+  assert.equal(copied, null);
+  assert.equal(decodeURIComponent(elements.sms.href.split('body=')[1]), shared.text);
+  sandbox.navigator.share = async () => { throw new Error('unavailable'); };
+  await elements.share.onclick();
+  assert.equal(opened, 2);
+  sandbox.navigator.share = async () => { throw {name:'AbortError'}; };
+  await elements.share.onclick();
+  assert.equal(opened, 2);
+  assert.equal(copied, null);
+  sandbox.location = new URL('https://pos.kr/bok#send=' + sandbox.location.hash.slice(1));
+  elements.maker.requestSubmit = () => elements.maker.onsubmit({preventDefault() {}});
+  vm.runInNewContext(source,{...sandbox});
+  assert.equal(elements.summary.textContent + '\n\n' + elements.preview.href,shared.text);
 });

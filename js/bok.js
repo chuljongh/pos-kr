@@ -33,7 +33,7 @@ function link(name, data) {
 function readCard() {
   try {
     if (location.hash.length > 3000) return;
-    const raw = atob(location.hash.slice(1).replaceAll('-','+').replaceAll('_','/'));
+    const raw = atob(location.hash.replace(/^#(?:send=)?/,'').replaceAll('-','+').replaceAll('_','/'));
     const [from,to,ids,value] = JSON.parse(new TextDecoder().decode(Uint8Array.from(raw,c => c.charCodeAt(0))));
     if (!Array.isArray(ids) || ids.length!==3 || new Set(ids).size!==3 ||
         !ids.every(i => Number.isInteger(i) && toppings[i])) return;
@@ -77,13 +77,14 @@ function createCard() {
     };
     $('choices').append(b);
   });
+  const transfer = card && location.hash.startsWith('#send=');
   if (card) {
-    sender.value = card.to;
-    recipient.value = card.from;
+    sender.value = transfer ? card.from : card.to;
+    recipient.value = transfer ? card.to : card.from;
     selected = card.ids;
-    note.value = '떡국 잘 먹었습니다. 보내주신 복에 제 마음까지 더해 돌려드려요!';
+    note.value = transfer ? card.note : '떡국 잘 먹었습니다. 보내주신 복에 제 마음까지 더해 돌려드려요!';
     automatic = false;
-    history.replaceState(null,'',location.pathname);
+    if (!transfer) history.replaceState(null,'',location.pathname);
   }
   refresh();
   note.oninput = () => { automatic = !note.value.trim(); };
@@ -92,7 +93,7 @@ function createCard() {
     automatic = true;
     refresh();
   };
-  let shareText;
+  let shareText, phoneUrl;
   form.onsubmit = e => {
     e.preventDefault();
     const from = sender.value.trim(), to = recipient.value.trim();
@@ -100,6 +101,7 @@ function createCard() {
     if (selected.length !== 3) return $('error').textContent = '고명 세 가지를 골라주세요.';
     refresh();
     const url = link('bok-gift',[from,to,selected,note.value.trim()]);
+    phoneUrl = page('bok').href + '#send=' + new URL(url).hash.slice(1);
     const message = greeting(to) + ' 새해 떡국이 도착했어요\n\n' + note.value.trim() + '\n\n' + from + ' 드림';
     shareText = message + '\n\n' + url;
     $('preview').href = url;
@@ -128,11 +130,29 @@ function createCard() {
     }
   }
   $('copy').onclick = copyMessage;
+  const options = $('shareOptions');
+  $('copyFromDialog').onclick = () => { options.close(); return copyMessage(); };
+  function openOptions() {
+    const body = encodeURIComponent(shareText);
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    $('sms').href = (ios ? 'sms:&body=' : 'sms:?body=') + body;
+    $('mail').href = 'mailto:?subject=' + encodeURIComponent(shareText.split('\n')[0]) + '&body=' + body;
+    $('phoneShare').hidden = true;
+    options.showModal();
+    if (typeof qrcode === 'function' && !/Android|iPhone|iPad|iPod/.test(navigator.userAgent)) {
+      const qr = qrcode(0,'M');
+      qr.addData(phoneUrl);
+      qr.make();
+      $('qr').src = qr.createDataURL(5);
+      $('phoneShare').hidden = false;
+    }
+  }
   $('share').onclick = async () => {
-    if (!navigator.share) return copyMessage();
+    if (!navigator.share) return openOptions();
     try { await navigator.share({text:shareText}); }
-    catch (err) { if (err.name !== 'AbortError') return copyMessage(); }
+    catch (err) { if (err.name !== 'AbortError') openOptions(); }
   };
+  if (transfer) form.requestSubmit();
 }
 
 function scoop(index) {

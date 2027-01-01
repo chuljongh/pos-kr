@@ -24,3 +24,6 @@ afbd115 Vercel 두 건 성공. 운영 /bok 하단 링크 문구 및 연결 주�
 025c66d push 완료. ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/BKsvaEmmhS3k7AiLfxcASqDKmGjn"] ["Vercel – pos-kr-cafe","success","https://vercel.com/chuljongs-projects/pos-kr-cafe/4CW2QBDasab7XwAFLHGcaXvBB6LX"] 후속 요청. 링크 없는 문자 본문 복사와 링크 포함 공유 구분.
 a3807ee push 완료. ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/Ft1DSFvX2EE33xpTTMSNyXFi9PDD"] ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/GuDCEJkYCcKSbwfocfUfCLTRoyoM"]
 a3807ee 배포 두 건 성공. 운영 제작 주소와 새 수신 링크 이름·덕담·이미지 확인. 회귀 9건 통과. 실제 문자 전송 미실시.
+6d6fff5 push 완료. ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/BDGKy5XybYqYKgtSSzNuEoC53gZ6"] ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/CbJaAwU3HruA9Gz6BzWq4j5VF6er"]
+6d6fff5 Vercel 두 건 성공. 운영 제작 HTML·JS 일치, 완성 화면 공유하기와 복사하기 및 본문 확인. 실기기 발송 미실시.
+후속 수정. 오르카 navigator.share 미지원 확인. 공유 실패 시 자동 복사를 제거하고 기기 공유 또는 휴대폰 QR·문자·메일 선택창으로 구분. 운영 반영 예정.
