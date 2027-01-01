@@ -8,10 +8,15 @@ const toppings = [
 ];
 const local = location.protocol === 'file:' || location.pathname.endsWith('.html');
 const page = name => new URL(name + (local ? '.html' : ''), location.href);
+function encodeText(text) {
+  const bytes = new TextEncoder().encode(text);
+  return btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/, '');
+}
 function link(name, data) {
-  const url = page(name);
-  const bytes = new TextEncoder().encode(JSON.stringify(data));
-  url.hash = btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/, '');
+  const preview = name === 'bok-gift' && !local;
+  const url = page(preview ? 'bok-card' : name);
+  if (preview) url.searchParams.set('to',encodeText(greeting(data[1])));
+  url.hash = encodeText(JSON.stringify(data));
   return url.href;
 }
 function readCard() {
@@ -83,7 +88,7 @@ function createCard() {
     automatic = true;
     refresh();
   };
-  let url;
+  let url, shareTitle;
   form.onsubmit = e => {
     e.preventDefault();
     const from = sender.value.trim(), to = recipient.value.trim();
@@ -91,13 +96,14 @@ function createCard() {
     if (selected.length !== 3) return $('error').textContent = '고명 세 가지를 골라주세요.';
     refresh();
     url = link('bok-gift',[from,to,selected,note.value.trim()]);
+    shareTitle = greeting(to) + ' 새해 떡국이 도착했어요';
     $('preview').href = $('url').value = url;
     $('summary').textContent = greeting(to) + '\n' + note.value + '\n' + from + ' 드림';
     form.hidden = true;
     $('ready').hidden = false;
     $('ready').querySelector('h2').focus();
     $('url').hidden = true;
-    $('status').textContent = '링크를 가진 사람은 이름과 덕담을 볼 수 있어요.';
+    $('status').textContent = '링크 미리보기에 받는 분 이름이 표시돼요. 링크를 가진 사람은 덕담도 볼 수 있어요.';
     if (location.protocol === 'file:') {
       $('copy').hidden = $('share').hidden = true;
       $('status').textContent = '로컬 미리보기입니다. 배포 후 링크를 공유할 수 있어요.';
@@ -107,7 +113,7 @@ function createCard() {
   $('copy').onclick = async () => {
     try {
       await navigator.clipboard.writeText(url);
-      $('status').textContent = '복사했어요. 카카오톡 대화방에 붙여넣으세요.';
+      $('status').textContent = '복사했어요. 문자나 카카오톡에 붙여넣으세요.';
     } catch {
       $('url').hidden = false;
       $('url').select();
@@ -116,7 +122,7 @@ function createCard() {
   };
   $('share').hidden = !navigator.share;
   $('share').onclick = async () => {
-    try { await navigator.share({title:'새해 떡국이 도착했어요',url}); }
+    try { await navigator.share({title:shareTitle,text:shareTitle,url}); }
     catch (err) { if (err.name !== 'AbortError') $('copy').click(); }
   };
 }
@@ -167,6 +173,7 @@ function openCard() {
   }
   const {from,to,ids,note} = card;
   $('title').textContent = greeting(to);
+  document.title = greeting(to) + ' 새해 떡국이 도착했어요';
   $('message').textContent = from + (from.endsWith('님') ? '' : ' 님') + '이 떡국을 끓였어요.';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   $('lid').onclick = () => { $('eat').focus({preventScroll:true}); $('eat').click(); };

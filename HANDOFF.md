@@ -1,4 +1,5 @@
 # 2027-01-01 새해 복 한 그릇
+문자 링크 미리보기 제목 개인화 요청. 받는 분 호칭만 서버에서 렌더링하고 본문·발신인은 fragment 유지. 기존 링크 호환 확인 후 origin/main 운영 반영 예정.
 사용자 배포 요청. origin/main 푸시로 기존 Vercel 운영 배포 후 https://pos.kr/bok 확인 예정.
 pos-kr / porcupinefish / chuljongh/new-year-greeting-promo / 50e8602
 모바일 연하장 제작 요청. 받는 화면은 브랜드 및 도메인 미표시. 로컬 구현과 검증 범위. 제작과 수신 페이지 분리, URL fragment에 개인 문구 저장. 작업 기록은 docs/task/2027-01-01-bok.md.
@@ -17,3 +18,5 @@ cf1c61f 운영 배포 두 건 성공. 6개 공개 파일 일치, 이태아 님�
 afbd115 push 완료. ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/nUWHWipRzSra45u52MGfes7rStaN"] ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/2Rz7s94Q3aKaREYymKgQ6qvcJFyV"]
 afbd115 Vercel 두 건 성공. 운영 /bok 하단 링크 문구 및 연결 주소 일치. 홈페이지 HTTP 200 확인.
 자동 인사말 쓰기 고정 버튼과 고명별 문구 3종 순환 적용. 제작 페이지 확인 후 origin/main 배포 예정.
+328f81f push 완료. ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/pqnRorcV5TxKBKKopF71E4dFvpwh"] ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/AqAMZ3aBiKBpoZcaGFTaTKLnQ8ru"]
+운영 HTML·JS 일치, 자동 인사말 쓰기 표시 확인. ["Vercel – pos-kr","success"] ["Vercel – pos-kr-cafe","success"]

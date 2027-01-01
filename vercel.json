@@ -3,6 +3,12 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": {
+    "api/bok-card.js": { "includeFiles": "bok-gift.html" }
+  },
+  "rewrites": [
+    { "source": "/bok-card", "destination": "/api/bok-card" }
+  ],
   "redirects": [
     {
       "source": "/cafe/favicon.webp",
