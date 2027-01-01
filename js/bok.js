@@ -112,13 +112,17 @@ function createCard() {
     $('ready').querySelector('h2').focus();
     $('copyText').hidden = true;
     $('status').textContent = '복사하면 인사말 아래에 연하장 링크가 함께 들어가요.';
-    $('share').hidden = typeof navigator.share !== 'function';
     if (location.protocol === 'file:') {
       $('copy').hidden = $('share').hidden = true;
       $('status').textContent = '로컬 미리보기입니다. 배포 후 링크를 공유할 수 있어요.';
     }
   };
-  $('edit').onclick = () => { $('ready').hidden = true; form.hidden = false; sender.focus(); };
+  $('edit').onclick = () => {
+    if (location.hash.startsWith('#send=')) history.replaceState(null,'',location.pathname);
+    $('ready').hidden = true;
+    form.hidden = false;
+    sender.focus();
+  };
   async function copyMessage() {
     $('copyText').hidden = true;
     try {
@@ -133,15 +137,29 @@ function createCard() {
   }
   $('copy').onclick = copyMessage;
   let sharing = false;
+  function shareUnavailable() {
+    const status = $('status');
+    if (!/KAKAOTALK/i.test(navigator.userAgent)) {
+      status.textContent = '이 브라우저에서는 공유창을 열 수 없어요. 복사하기를 이용해 주세요.';
+      return;
+    }
+    // Keep the completed card in the fragment for both automatic and manual handoff.
+    const resume = page('bok');
+    resume.hash = 'send=' + new URL(shareData.url).hash.slice(1);
+    history.replaceState(null,'',resume.href);
+    status.textContent = '새 창이 안 열리면 카카오톡 메뉴에서 다른 브라우저로 열고 공유하기를 다시 눌러주세요.';
+    location.assign('kakaotalk://web/openExternal?url=' + encodeURIComponent(resume.href));
+  }
   $('share').onclick = async () => {
     if (sharing || $('share').hidden) return;
+    if (typeof navigator.share !== 'function') return shareUnavailable();
     const status = $('status');
     sharing = true;
     status.textContent = '';
     try {
       await navigator.share(shareData);
     } catch (err) {
-      if (err.name !== 'AbortError') status.textContent = '공유창을 열지 못했어요. 복사하기를 이용해 주세요.';
+      if (err?.name !== 'AbortError') shareUnavailable();
     } finally {
       sharing = false;
     }

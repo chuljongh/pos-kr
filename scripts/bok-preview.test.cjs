@@ -45,7 +45,7 @@ test('native sharing uses title and URL, copy keeps the entire message and link'
   const source = readFileSync(require.resolve('../js/bok.js'), 'utf8');
   const elements = {};
   function element() {
-    return { children: [], append(b) { this.children.push(b); }, setAttribute() {},
+    return { hidden: false, children: [], append(b) { this.children.push(b); }, setAttribute() {},
       querySelector() { return {focus() {}}; } };
   }
   let copied, shared;
@@ -75,18 +75,30 @@ test('native sharing uses title and URL, copy keeps the entire message and link'
     sandbox.location = new URL(url);
     assert.equal(vm.runInNewContext('readCard().note',sandbox), elements.note.value);
     assert.ok(render(sandbox.location.searchParams.get('to')).includes('<title>별님께 새해 떡국이 도착했어요</title>'));
-    elements.preset.onclick();
+    if (i < 3) elements.preset.onclick();
   }
   copied = null;
   sandbox.navigator.share = undefined;
   elements.maker.onsubmit({preventDefault() {}});
-  assert.equal(elements.share.hidden, true);
+  assert.equal(elements.share.hidden, false);
   await elements.share.onclick();
   assert.equal(copied, null);
+  assert.match(elements.status.textContent, /공유창/);
+  sandbox.navigator.userAgent = 'Android KAKAOTALK';
+  let handoff, address;
+  sandbox.location = new URL('https://pos.kr/bok');
+  sandbox.location.assign = value => { handoff = new URL(value); };
+  sandbox.history = {replaceState: (_,__,url) => { address = url; }};
+  await elements.share.onclick();
+  assert.equal(handoff.protocol, 'kakaotalk:');
+  assert.equal(handoff.searchParams.get('url'), address);
+  assert.equal(address, 'https://pos.kr/bok#send=' + new URL(shared.url).hash.slice(1));
+  assert.equal(copied, null);
+  sandbox.navigator.userAgent = 'browser';
   sandbox.navigator.share = async () => { throw new Error('unavailable'); };
   elements.maker.onsubmit({preventDefault() {}});
   await elements.share.onclick();
-  assert.match(elements.status.textContent, /열지 못했어요/);
+  assert.match(elements.status.textContent, /공유창/);
   sandbox.navigator.share = async () => { throw {name:'AbortError'}; };
   await elements.share.onclick();
   assert.equal(elements.status.textContent, '');
@@ -99,7 +111,7 @@ test('native sharing uses title and URL, copy keeps the entire message and link'
   finish();
   await pending;
   assert.equal(elements.status.textContent, '');
-  sandbox.location = new URL('https://pos.kr/bok#send=' + sandbox.location.hash.slice(1));
+  sandbox.location = new URL(address);
   elements.maker.requestSubmit = () => elements.maker.onsubmit({preventDefault() {}});
   vm.runInNewContext(source,{...sandbox});
   assert.equal(elements.preview.href,shared.url);

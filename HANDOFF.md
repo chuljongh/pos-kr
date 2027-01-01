@@ -37,3 +37,6 @@ Claude 교차검증 후 중복 기기 공유 요청 차단, PC 앱 선택과 QR 
 e074996 push 완료. ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/DVc39JT7fX9KmKYUBH6HWTSVgaDA"] ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/8B8n3GkBj3V9bZpU5mgTqDcua7hQ"]
 e074996 양쪽 Vercel 성공. 운영 HTML 일치. Gemini v9 보고 수신. 이전 선택창 관련 문제는 제거. 공유 중복·취소 모의 검사, 미지원 안내 확인. 실기기 전송 미실시.
 첫 조회 구버전 캐시 후 재조회 v11 공개 HTML·JS 일치 및 재검증.
+586c4e6 push 완료. ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/8uQ2Ky5PHKfoTRhXaenn8GCZFZLc"] ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/2QGpiYX1W7eHC8mg6dnVicSXxLbB"]
+586c4e6 운영 HTML·JS 일치. 미지원 숨김, 지원 모의 제목·URL 호출 1회 및 복사 독립 확인. 휴대폰 실측 미실시. ["Vercel – pos-kr","success"] ["Vercel – pos-kr-cafe","success"]
+카카오톡 인앱 수신 후 새로 만들기에서 공유 버튼 소실 제보. 운영 수신 링크 경로 재현 및 공유 버튼 유지·외부 브라우저 이어가기 확인 후 운영 수정 예정.
