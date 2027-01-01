@@ -56,10 +56,23 @@ header :is(.year,h1,p){position:relative;z-index:3}
   @keyframes warmth{from{opacity:.45}to{opacity:1}}
 }
 .gift h1{font-size:38px}
-#captions{display:grid;align-content:center;min-height:112px;margin:16px 0 8px}
+#captions{display:grid;align-content:center;min-height:218px;margin:16px 0 8px}
 #captions h2{margin:0}
 #captions p{margin:9px 0 0}
 #captions p:empty{display:none}
+#captions.serving h2{font:600 16px/1.5 "Pretendard","Malgun Gothic",sans-serif;color:#983f29}
+#captions.serving p{font:900 clamp(25px,8.7vw,36px)/1.35 Batang,"바탕",serif;letter-spacing:-.045em;color:#3d2016}
+#captions.finished{min-height:112px}
+#captions.finished p{font-size:clamp(18px,5vw,21px);line-height:1.6;color:#46271d}
+@media(max-height:700px){
+  .gift .art{max-width: min(310px,46svh)}
+  #captions{margin:6px 0;min-height:198px}
+}
+@media(max-height:600px){
+  .gift main{margin:10px auto}
+  .gift h1{font-size:32px}
+  .gift .art{max-width:42svh}
+}
 #play{color:#973425;padding:10px 22px;font-size:15px;font-weight:bold;border:1px solid #dbbaa1;border-radius:24px;min-width:130px}
 #lid{z-index:1}
 #lid{position:absolute;inset:0 16% 40% 14%;background:url(../images/bok-lid.svg) center/100% 100% no-repeat;filter:drop-shadow(0 5px 4px #49190566);transform-origin:75% 54%;border-radius:50%}

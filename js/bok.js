@@ -1,10 +1,10 @@
 const $ = id => document.getElementById(id);
 const toppings = [
-  ['🍳','지단','재물','통장에도 웃음에도 여유가 넘치길'],
-  ['🥩','소고기','건강','매일 잘 먹고 늘 건강하시길'],
-  ['🥟','만두','행복','작은 행복이 하루하루 꽉 차길'],
-  ['🩷','하트떡','사랑','사랑하는 이들과 자주 마주 앉길'],
-  ['⭐','별떡','성공','공들인 일이 멋진 결실을 맺길']
+  ['🍳','지단','재물','통장에도 웃음에도\n여유가 넘치길'],
+  ['🥩','소고기','건강','매일 잘 먹고\n늘 건강하시길'],
+  ['🥟','만두','행복','작은 행복이\n하루하루 꽉 차길'],
+  ['🩷','하트떡','사랑','사랑하는 이들과\n자주 마주 앉길'],
+  ['⭐','별떡','성공','공들인 일이\n멋진 결실을 맺길']
 ];
 const local = location.protocol === 'file:' || location.pathname.endsWith('.html');
 const page = name => new URL(name + (local ? '.html' : ''), location.href);
@@ -219,19 +219,18 @@ function openCard() {
   const art = document.querySelector('.art');
   const play = $('play'), captions = $('captions');
   captions.hidden = $('lid').hidden = false;
-  const duration = 3800;
+  const duration = 4700;
   let step = -1, paused = false, timer, deadline, remaining = 700;
   let frozen = [];
 
-  // Leave most of each scene for reading, with a gentle rise between the fades.
-  function rise(ms) {
+  function rise() {
     if (reduced.matches) return;
     captions.animate([
-      {opacity:step === -1 ? 1 : 0, transform:step === -1 ? 'none' : 'translateY(28px)', easing:'ease-out'},
-      {opacity:1, transform:step === -1 ? 'translateY(-1px)' : 'translateY(7px)', offset:.18},
-      {opacity:1, transform:'translateY(-7px)', offset:.84, easing:'ease-in'},
-      {opacity:0, transform:'translateY(-30px)'}
-    ], {duration:ms});
+      {opacity:0, transform:'translateY(68px)', easing:'ease-out'},
+      {opacity:1, transform:'translateY(36px)', offset:.16},
+      {opacity:1, transform:'translateY(-36px)', offset:.84, easing:'ease-in'},
+      {opacity:0, transform:'translateY(-68px)'}
+    ], {duration});
   }
 
   function advance() {
@@ -239,18 +238,22 @@ function openCard() {
     if (step === -1) {
       $('lid').classList.add('open');
       remaining = 2100;
-      rise(remaining);
+      if (!reduced.matches) captions.animate([
+        {opacity:1,transform:'none'}, {opacity:0,transform:'translateY(-32px)'}
+      ], {delay:1200,duration:900});
     } else if (step < ids.length) {
+      captions.classList.add('serving');
       $('resting-spoon').hidden = true;
       const [icon,name,meaning,wish] = toppings[ids[step]];
       $('wish').textContent = icon + ' ' + name + ' 한 숟갈 · ' + meaning;
       $('letter').textContent = wish + '!';
       if (!reduced.matches) scoop(step);
       remaining = duration;
-      rise(remaining);
+      rise();
     } else {
       const top = art.getBoundingClientRect().top;
       play.hidden = true;
+      captions.classList.replace('serving','finished');
       document.removeEventListener('visibilitychange',sync);
       $('wish').textContent = '새해 복 많이 받으세요!';
       $('letter').textContent = note + '\n— ' + from + ' 드림';

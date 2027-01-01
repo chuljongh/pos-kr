@@ -46,3 +46,6 @@ e074996 양쪽 Vercel 성공. 운영 HTML 일치. Gemini v9 보고 수신. 이�
 5bd31c0 push 완료. ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/2kpKQ3j8Ca6VT8uAzA4mbVSev5c6"] ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/DEksv4FYKfNRKwBo7crkxCtPhHDT"]
 5bd31c0 Vercel 두 건 성공. 기존 /bok-gift 및 /bok-card v14 확인. 운영 /bok-card에서 클릭 없이 뚜껑 열림과 덕담, 마지막 편지·나도 만들기 표시 확인.
 재생 화면 단순화 요청. 숟갈·편지 진행 버튼을 없애고 위로 흐르는 덕담과 일시정지/이어보기만 유지. 마지막 답례와 새로 만들기까지 검증 후 운영 반영 예정.
+05319a0 push 완료. ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/3MtDJ8m2DLeq74whTgFDhzjGYEx7"] ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/EFiLsbLydpestE4Tmdk7wJTN3X3A"]
+05319a0 두 운영 배포 성공. /bok-gift 및 /bok-card v15 확인. 운영 CSS·JS 일치, 재생 버튼 1개와 덕담 이동 및 마지막 편지·답례·나도 만들기 확인.
+덕담 강조 요청. 고명은 작은 윗줄, 덕담은 더 큰 글씨로 길게 상승. 모바일 확인 후 운영 반영 예정.
