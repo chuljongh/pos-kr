@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120">
+<defs>
+ <linearGradient id="brass" x2=".15" y2="1">
+  <stop stop-color="#8f4917"/><stop offset=".42" stop-color="#f6cc7c"/><stop offset=".56" stop-color="#ffeba4"/><stop offset="1" stop-color="#95501f"/>
+ </linearGradient>
+</defs>
+<path d="M82 43Q118 64 230 101Q244 109 228 116L89 61Q52 77 19 56Q-10 32 12 20Q51 2 82 43" fill="url(#brass)" stroke="#a2632c" stroke-width="2"/>
+<ellipse cx="47" cy="36" rx="44" ry="18" transform="rotate(13 47 36)" fill="#efbb68"/>
+<g fill="#fff9e2" stroke="#e4c494" stroke-width="2">
+<ellipse cx="37" cy="29" rx="27" ry="12" transform="rotate(-18 37 29)"/>
+<ellipse cx="58" cy="37" rx="26" ry="12" transform="rotate(23 58 37)"/>
+</g>
+<path d="M27 27l29 6m-17-12l27 10" stroke="#f5b62d" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="44" cy="31" rx="6" ry="3" fill="none" stroke="#639442" stroke-width="3"/>
+</svg>

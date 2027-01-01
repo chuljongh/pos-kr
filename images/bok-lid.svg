@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 236">
+<defs>
+ <radialGradient id="lacquer" cx=".38" cy=".24" r=".76">
+  <stop stop-color="#ff9060"/><stop offset=".32" stop-color="#de4225"/><stop offset=".76" stop-color="#a21d12"/><stop offset=".95" stop-color="#6e130a"/><stop offset="1" stop-color="#ac2713"/>
+ </radialGradient>
+ <linearGradient id="gold" x2="1" y2=".2">
+  <stop stop-color="#b66022"/><stop offset=".27" stop-color="#ffefa7"/><stop offset=".64" stop-color="#e59f41"/><stop offset=".8" stop-color="#fff5ba"/><stop offset="1" stop-color="#ac5113"/>
+ </linearGradient>
+ <g id="flower" fill="#ffe1a2">
+  <ellipse cy="-8" rx="5" ry="8"/><ellipse cy="-8" rx="5" ry="8" transform="rotate(72)"/>
+  <ellipse cy="-8" rx="5" ry="8" transform="rotate(144)"/><ellipse cy="-8" rx="5" ry="8" transform="rotate(216)"/><ellipse cy="-8" rx="5" ry="8" transform="rotate(288)"/>
+  <circle r="4" fill="#b83415"/>
+ </g>
+</defs>
+<ellipse cx="200" cy="126" rx="196" ry="107" fill="#621306"/>
+<ellipse cx="200" cy="119" rx="196" ry="107" fill="url(#lacquer)" stroke="url(#gold)" stroke-width="6"/>
+<ellipse cx="200" cy="116" rx="183" ry="100" fill="none" stroke="#ffbe68" stroke-width="2"/>
+<path d="M47 105 Q74 36 173 34 Q88 53 47 105" fill="#fff" opacity=".24"/>
+<g fill="none" stroke="url(#gold)" stroke-width="2">
+ <path d="M47 137Q81 154 130 138L156 115M93 144L84 119M299 165Q317 125 358 98M321 132L311 99"/>
+</g>
+<use href="#flower" transform="translate(73 145) scale(.7)"/><use href="#flower" x="92" y="119"/>
+<use href="#flower" transform="translate(128 139) scale(.82)"/><use href="#flower" transform="translate(149 121) scale(.45)"/>
+<use href="#flower" transform="translate(310 104) scale(.78)"/><use href="#flower" x="319" y="139"/>
+<use href="#flower" transform="translate(350 108) scale(.53)"/>
+<text x="200" y="175" font-size="67" text-anchor="middle" font-weight="bold" font-family="serif" fill="url(#gold)">福</text>
+<ellipse cx="205" cy="80" rx="44" ry="18" fill="#650e05" opacity=".42"/>
+<ellipse cx="200" cy="71" rx="43" ry="18" fill="url(#gold)"/>
+<path d="M174 37H226L233 70Q204 90 167 70Z" fill="url(#lacquer)"/>
+<ellipse cx="200" cy="39" rx="42" ry="27" fill="url(#lacquer)" stroke="url(#gold)" stroke-width="3"/>
+<ellipse cx="200" cy="32" rx="33" ry="18" fill="url(#gold)"/>
+<ellipse cx="193" cy="26" rx="18" ry="6" fill="#fff8c9" opacity=".8"/>
+</svg>

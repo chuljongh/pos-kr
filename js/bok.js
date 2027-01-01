@@ -121,24 +121,72 @@ function openCard() {
   const {from,to,ids,note} = card;
   $('title').textContent = to + '께';
   $('message').textContent = from + ' 님이 떡국을 끓였어요.';
-  $('lid').setAttribute('aria-hidden','true');
-  $('eat').hidden = $('lid').hidden = false;
-  let step = -1;
-  $('eat').onclick = () => {
-    if (step === -1) $('lid').classList.add('open');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  $('lid').onclick = () => { $('eat').focus({preventScroll:true}); $('eat').click(); };
+  const eat = $('eat'), play = $('play');
+  eat.hidden = $('lid').hidden = play.hidden = false;
+  let step = -1, timer;
+  function pause() {
+    clearTimeout(timer);
+    timer = undefined;
+    play.textContent = '▶ 자동 재생';
+  }
+  function nextScene() {
+    if (document.hidden) return pause();
+    if (!eat.disabled) advance();
+    if (eat.hidden) return pause();
+    timer = setTimeout(nextScene, step === 0 ? 2200 : 3300);
+  }
+  play.onclick = () => {
+    if (timer !== undefined) return pause();
+    play.textContent = 'Ⅱ 일시 정지';
+    nextScene();
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  eat.onclick = () => { pause(); advance(); };
+  function advance() {
+    const art = document.querySelector('.art');
+    const top = art.getBoundingClientRect().top;
+    if (step === -1) {
+      $('lid').disabled = true;
+      $('lid').classList.add('open');
+      if (!reduced.matches) {
+        $('eat').disabled = true;
+        setTimeout(() => { $('eat').disabled = false; }, 1250);
+      }
+    }
     else if (step < 3) {
       const [icon,name,meaning,wish] = toppings[ids[step]];
       $('wish').textContent = icon + ' ' + name + ' 한 숟갈 · ' + meaning;
       $('letter').textContent = wish + '!';
+      if (!reduced.matches) {
+        const spoon = $('spoon');
+        spoon.getAnimations().forEach(animation => animation.cancel());
+        spoon.animate([
+          {transform:'translate(56%,35%) rotate(14deg)',opacity:0},
+          {transform:'translate(0,12%) rotate(6deg)',opacity:1,offset:.34},
+          {transform:'translate(-6%,-25%) rotate(-8deg)',opacity:1,offset:.69},
+          {transform:'translate(6%,-57%) rotate(-12deg)',opacity:0}
+        ],{duration:1050,easing:'ease-in-out'});
+        for (const el of [$('wish'),$('letter')]) {
+          el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],
+            {duration:450,delay:320,fill:'backwards'});
+        }
+      }
     } else {
-      $('eat').hidden = true;
+      eat.hidden = play.hidden = true;
       $('wish').textContent = '새해 복 많이 받으세요!';
       $('letter').textContent = note + '\n— ' + from + ' 드림';
       $('reply').href = link('bok',[from,to,ids,note]);
       $('end').hidden = $('again').hidden = false;
-      $('reply').focus();
-      return;
+      $('reply').focus({preventScroll:true});
+      if (!reduced.matches) $('letter').animate([{opacity:0},{opacity:1}],{duration:850});
     }
-    $('eat').textContent = ['첫 숟갈 뜨기','두 번째 숟갈 뜨기','마지막 숟갈 뜨기','편지 읽기'][++step];
-  };
+    if (!eat.hidden) eat.textContent = ['첫 숟갈 뜨기','두 번째 숟갈 뜨기','마지막 숟갈 뜨기','편지 읽기'][++step];
+    const shift = top - art.getBoundingClientRect().top;
+    if (shift && !reduced.matches) {
+      art.parentElement.animate([{transform:'translateY(' + shift + 'px)'},{transform:'none'}],
+        {duration:420,easing:'ease-out'});
+    }
+  }
 }
