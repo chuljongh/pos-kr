@@ -8,6 +8,15 @@ const toppings = [
 ];
 const local = location.protocol === 'file:' || location.pathname.endsWith('.html');
 const page = name => new URL(name + (local ? '.html' : ''), location.href);
+// These three presets are part of the shared URL format. Keep existing entries stable.
+function greetings(ids) {
+  const wishes = ids.length ? ids.map(i => toppings[i][2]).join(', ') : '건강과 행복';
+  return [
+    wishes + ' 가득한 한 해 보내세요!',
+    '따뜻한 떡국 한 그릇에 ' + wishes + ' 듬뿍 담아 보내요. 새해 복 많이 받으세요!',
+    '새해에는 ' + wishes + ' 모두 곁에 머물길 바랍니다.'
+  ];
+}
 function encodeText(text) {
   const bytes = new TextEncoder().encode(text);
   return btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/, '');
@@ -16,18 +25,21 @@ function link(name, data) {
   const preview = name === 'bok-gift' && !local;
   const url = page(preview ? 'bok-card' : name);
   if (preview) url.searchParams.set('to',encodeText(greeting(data[1])));
-  url.hash = encodeText(JSON.stringify(data));
+  const [from,to,ids,note] = data;
+  const preset = preview ? greetings(ids).indexOf(note) : -1;
+  url.hash = encodeText(JSON.stringify([from,to,ids,preset < 0 ? note : preset]));
   return url.href;
 }
 function readCard() {
   try {
     if (location.hash.length > 3000) return;
     const raw = atob(location.hash.slice(1).replaceAll('-','+').replaceAll('_','/'));
-    const [from,to,ids,note] = JSON.parse(new TextDecoder().decode(Uint8Array.from(raw,c => c.charCodeAt(0))));
-    if (![from,to,note].every(s => typeof s === 'string' && s.trim()) ||
-        Math.max(from.length,to.length)>16 || note.length>100 ||
-        !Array.isArray(ids) || ids.length!==3 || new Set(ids).size!==3 ||
+    const [from,to,ids,value] = JSON.parse(new TextDecoder().decode(Uint8Array.from(raw,c => c.charCodeAt(0))));
+    if (!Array.isArray(ids) || ids.length!==3 || new Set(ids).size!==3 ||
         !ids.every(i => Number.isInteger(i) && toppings[i])) return;
+    const note = Number.isInteger(value) ? greetings(ids)[value] : value;
+    if (![from,to,note].every(s => typeof s === 'string' && s.trim()) ||
+        Math.max(from.length,to.length)>16 || note.length>100) return;
     return {from,to,ids,note};
   } catch { return; }
 }
@@ -45,14 +57,6 @@ function createCard() {
   const {sender,recipient} = form.elements;
   let selected = [], automatic = true;
   let suggestion = null;
-  function greetingText() {
-    const wishes = selected.length ? selected.map(i => toppings[i][2]).join(', ') : '건강과 행복';
-    return [
-      wishes + ' 가득한 한 해 보내세요!',
-      '따뜻한 떡국 한 그릇에 ' + wishes + ' 듬뿍 담아 보내요. 새해 복 많이 받으세요!',
-      '새해에는 ' + wishes + ' 모두 곁에 머물길 바랍니다.'
-    ][suggestion ?? 0];
-  }
   function refresh() {
     [...$('choices').children].forEach((b,i) => {
       b.setAttribute('aria-pressed', selected.includes(i));
@@ -60,7 +64,7 @@ function createCard() {
     });
     $('count').textContent = selected.length + ' / 3';
     $('error').textContent = '';
-    if (automatic) note.value = selected.length === 3 || suggestion !== null ? greetingText() : '';
+    if (automatic) note.value = selected.length === 3 || suggestion !== null ? greetings(selected)[suggestion ?? 0] : '';
   }
   toppings.forEach(([icon,name,meaning],i) => {
     const b = document.createElement('button');
@@ -88,7 +92,7 @@ function createCard() {
     automatic = true;
     refresh();
   };
-  let url, shareTitle;
+  let url, shareTitle, message;
   form.onsubmit = e => {
     e.preventDefault();
     const from = sender.value.trim(), to = recipient.value.trim();
@@ -97,33 +101,39 @@ function createCard() {
     refresh();
     url = link('bok-gift',[from,to,selected,note.value.trim()]);
     shareTitle = greeting(to) + ' 새해 떡국이 도착했어요';
-    $('preview').href = $('url').value = url;
-    $('summary').textContent = greeting(to) + '\n' + note.value + '\n' + from + ' 드림';
+    message = shareTitle + '\n\n' + note.value.trim() + '\n\n' + from + ' 드림';
+    $('preview').href = url;
+    $('summary').textContent = message;
     form.hidden = true;
     $('ready').hidden = false;
     $('ready').querySelector('h2').focus();
-    $('url').hidden = true;
-    $('status').textContent = '링크 미리보기에 받는 분 이름이 표시돼요. 링크를 가진 사람은 덕담도 볼 수 있어요.';
+    $('copyText').hidden = true;
+    $('status').textContent = '연하장 링크 미리보기에는 받는 분 이름이 표시돼요.';
     if (location.protocol === 'file:') {
-      $('copy').hidden = $('share').hidden = true;
+      $('copyCard').hidden = $('share').hidden = true;
       $('status').textContent = '로컬 미리보기입니다. 배포 후 링크를 공유할 수 있어요.';
     }
   };
   $('edit').onclick = () => { $('ready').hidden = true; form.hidden = false; sender.focus(); };
-  $('copy').onclick = async () => {
+  async function copyMessage(withLink) {
+    const text = withLink ? message + '\n\n' + url : message;
+    $('copyText').hidden = true;
     try {
-      await navigator.clipboard.writeText(url);
-      $('status').textContent = '복사했어요. 문자나 카카오톡에 붙여넣으세요.';
+      await navigator.clipboard.writeText(text);
+      $('status').textContent = withLink ? '인사말과 연하장 링크를 복사했어요.' : '링크 없이 인사말만 복사했어요. 문자에 붙여넣으세요.';
     } catch {
-      $('url').hidden = false;
-      $('url').select();
-      $('status').textContent = '선택된 링크를 복사해 보내세요.';
+      $('copyText').value = text;
+      $('copyText').hidden = false;
+      $('copyText').select();
+      $('status').textContent = '선택된 내용을 복사해 보내세요.';
     }
-  };
+  }
+  $('copy').onclick = () => copyMessage(false);
+  $('copyCard').onclick = () => copyMessage(true);
   $('share').hidden = !navigator.share;
   $('share').onclick = async () => {
-    try { await navigator.share({title:shareTitle,text:shareTitle,url}); }
-    catch (err) { if (err.name !== 'AbortError') $('copy').click(); }
+    try { await navigator.share({title:shareTitle,text:message,url}); }
+    catch (err) { if (err.name !== 'AbortError') $('copyCard').click(); }
   };
 }
 

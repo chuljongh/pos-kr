@@ -1,6 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const preview = require('../api/bok-card.js');
+const { readFileSync } = require('node:fs');
+const vm = require('node:vm');
 
 function render(to) {
   let html;
@@ -37,4 +39,43 @@ test('names cannot change the HTML structure', () => {
   const html = render(token('"><b>& 님께'));
   assert.ok(html.includes('&quot;&gt;&lt;b&gt;&amp; 님께'));
   assert.ok(!html.includes('<b>'));
+});
+
+test('SMS copy is text only, card copy appends a working link with the same greeting', async () => {
+  const source = readFileSync(require.resolve('../js/bok.js'), 'utf8');
+  const elements = {};
+  function element() {
+    return { children: [], append(b) { this.children.push(b); }, setAttribute() {},
+      querySelector() { return {focus() {}}; } };
+  }
+  let copied, shared;
+  const sandbox = {
+    URL, TextEncoder, TextDecoder, btoa, atob, location: new URL('https://pos.kr/bok'),
+    window: {addEventListener() {}},
+    navigator: {clipboard: {writeText(text) { copied = text; }}, share(data) { shared = data; }},
+    document: {createElement: element, getElementById(id) { return elements[id] ??= element(); }}
+  };
+  elements.maker = {elements: {sender: {value:'하늘'},recipient: {value:'별님'}}};
+  vm.runInNewContext(source,sandbox);
+  for (const b of elements.choices.children.slice(0,3)) b.onclick();
+  for (let i = 0; i < 4; i++) {
+    if (i === 3) {
+      elements.note.value = '직접 쓴 덕담입니다.\n새해 복 많이 받으세요!';
+      elements.note.oninput();
+    }
+    elements.maker.onsubmit({preventDefault() {}});
+    const text = '별님께 새해 떡국이 도착했어요\n\n' + elements.note.value + '\n\n하늘 드림';
+    await elements.copy.onclick();
+    assert.equal(copied, text);
+    await elements.copyCard.onclick();
+    const url = elements.preview.href;
+    assert.equal(copied, text + '\n\n' + url);
+    await elements.share.onclick();
+    assert.equal(shared.text, text);
+    assert.equal(shared.url, url);
+    sandbox.location = new URL(url);
+    assert.equal(vm.runInNewContext('readCard().note',sandbox), elements.note.value);
+    assert.ok(render(sandbox.location.searchParams.get('to')).includes('<title>별님께 새해 떡국이 도착했어요</title>'));
+    elements.preset.onclick();
+  }
 });

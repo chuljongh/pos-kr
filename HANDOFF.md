@@ -20,3 +20,4 @@ afbd115 Vercel 두 건 성공. 운영 /bok 하단 링크 문구 및 연결 주�
 자동 인사말 쓰기 고정 버튼과 고명별 문구 3종 순환 적용. 제작 페이지 확인 후 origin/main 배포 예정.
 328f81f push 완료. ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/pqnRorcV5TxKBKKopF71E4dFvpwh"] ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/AqAMZ3aBiKBpoZcaGFTaTKLnQ8ru"]
 운영 HTML·JS 일치, 자동 인사말 쓰기 표시 확인. ["Vercel – pos-kr","success"] ["Vercel – pos-kr-cafe","success"]
+025c66d push 완료. ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/BKsvaEmmhS3k7AiLfxcASqDKmGjn"] ["Vercel – pos-kr-cafe","success","https://vercel.com/chuljongs-projects/pos-kr-cafe/4CW2QBDasab7XwAFLHGcaXvBB6LX"] 후속 요청. 링크 없는 문자 본문 복사와 링크 포함 공유 구분.
