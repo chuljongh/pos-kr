@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>새해 복 한 그릇 | 무료 떡국 연하장 만들기</title>
+<meta name="description" content="고명 세 가지에 덕담을 담아 새해 떡국 연하장을 선물하세요. 식당 거래처 인사도 무료로 만들 수 있어요.">
+<link rel="canonical" href="https://pos.kr/bok">
+<meta property="og:image" content="https://pos.kr/images/bok.webp">
+<link rel="stylesheet" href="css/bok.css">
+<script defer src="js/bok.js"></script>
+</head>
+<body>
+<main>
+<header>
+<div class="year">2027 정미년</div>
+<h1>새해 복 한 그릇</h1>
+<p>올해는 새해 인사를 직접 끓여 보내세요.</p>
+<div class="art"><img src="images/bok.webp" alt="매화 그릇에 담은 따뜻한 떡국"></div>
+</header>
+<section>
+<form id="maker">
+<div class="names">
+<label>보내는 분<input name="sender" placeholder="내 이름" required maxlength="16" autocomplete="off"></label>
+<label>받는 분<input name="recipient" placeholder="이름 또는 호칭" required maxlength="16" autocomplete="off"></label>
+</div>
+<h2>고명 세 가지를 골라주세요 <small id="count" aria-live="polite"></small></h2>
+<div id="choices"></div>
+<div class="line"><label for="note">새해 덕담</label><button id="preset" type="button">식당 인사말 쓰기</button></div>
+<textarea id="note" maxlength="100" rows="2" placeholder="고르면 덕담이 완성돼요. 직접 써도 좋아요."></textarea>
+<button class="primary">떡국 완성하기 <span>→</span></button>
+<p role="status" id="error"></p>
+</form>
+<div id="ready" hidden>
+<h2 tabindex="-1">떡국이 완성됐어요!</h2>
+<p id="summary"></p>
+<button id="share" class="primary">카카오톡 등으로 공유하기</button>
+<button id="copy" class="secondary">링크 복사</button>
+<input id="url" aria-label="복사할 링크" readonly hidden>
+<p id="status" role="status">링크를 가진 사람은 이름과 덕담을 볼 수 있어요.</p>
+<a id="preview" target="_blank" rel="noopener">받는 화면 보기</a>
+<button id="edit">수정하기</button>
+</div>
+</section>
+</main>
+<footer><a href="https://pos.kr/">구내식당·함바식당 QR 식수관리 · 식수장부 ↗</a></footer>
+</body></html>

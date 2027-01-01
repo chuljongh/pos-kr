@@ -1,0 +1,144 @@
+const $ = id => document.getElementById(id);
+const toppings = [
+  ['🍳','지단','재물','통장에도 웃음에도 여유가 넘치길'],
+  ['🥩','소고기','건강','매일 잘 먹고 늘 건강하시길'],
+  ['🥟','만두','행복','작은 행복이 하루하루 꽉 차길'],
+  ['🩷','하트떡','사랑','사랑하는 이들과 자주 마주 앉길'],
+  ['⭐','별떡','성공','공들인 일이 멋진 결실을 맺길']
+];
+const local = location.protocol === 'file:' || location.pathname.endsWith('.html');
+const page = name => new URL(name + (local ? '.html' : ''), location.href);
+function link(name, data) {
+  const url = page(name);
+  const bytes = new TextEncoder().encode(JSON.stringify(data));
+  url.hash = btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/, '');
+  return url.href;
+}
+function readCard() {
+  try {
+    if (location.hash.length > 3000) return;
+    const raw = atob(location.hash.slice(1).replaceAll('-','+').replaceAll('_','/'));
+    const [from,to,ids,note] = JSON.parse(new TextDecoder().decode(Uint8Array.from(raw,c => c.charCodeAt(0))));
+    if (![from,to,note].every(s => typeof s === 'string' && s.trim()) ||
+        Math.max(from.length,to.length)>16 || note.length>100 ||
+        !Array.isArray(ids) || ids.length!==3 || new Set(ids).size!==3 ||
+        !ids.every(i => Number.isInteger(i) && toppings[i])) return;
+    return {from,to,ids,note};
+  } catch { return; }
+}
+window.addEventListener('hashchange', () => location.reload());
+const card = readCard();
+if ($('maker')) createCard();
+else openCard();
+
+function createCard() {
+  const form = $('maker'), note = $('note');
+  const {sender,recipient} = form.elements;
+  let selected = [], automatic = true;
+  const preset = '지난 한 해 저희 식당을 찾아주셔서 감사합니다. 새해에도 정성 담은 한 끼로 보답하겠습니다.';
+  function refresh() {
+    [...$('choices').children].forEach((b,i) => {
+      b.setAttribute('aria-pressed', selected.includes(i));
+      b.disabled = selected.length === 3 && !selected.includes(i);
+    });
+    $('count').textContent = selected.length + ' / 3';
+    $('error').textContent = '';
+    if (automatic) note.value = selected.length === 3 ?
+      selected.map(i => toppings[i][2]).join(', ') + ' 가득한 한 해 보내세요!' : '';
+  }
+  toppings.forEach(([icon,name,meaning],i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span>' + icon + '</span>' + meaning + '<em>' + name + '</em>';
+    b.onclick = () => {
+      if (selected.includes(i)) selected = selected.filter(x => x !== i);
+      else if (selected.length < 3) selected.push(i);
+      refresh();
+    };
+    $('choices').append(b);
+  });
+  if (card) {
+    sender.value = card.to;
+    recipient.value = card.from;
+    selected = card.ids;
+    note.value = '떡국 잘 먹었습니다. 보내주신 복에 제 마음까지 더해 돌려드려요!';
+    automatic = false;
+    history.replaceState(null,'',location.pathname);
+  }
+  refresh();
+  note.oninput = () => { automatic = !note.value.trim(); };
+  $('preset').onclick = () => {
+    automatic = !automatic && note.value === preset;
+    if (!automatic) note.value = preset;
+    $('preset').textContent = automatic ? '식당 인사말 쓰기' : '자동 덕담 쓰기';
+    refresh();
+  };
+  let url;
+  form.onsubmit = e => {
+    e.preventDefault();
+    const from = sender.value.trim(), to = recipient.value.trim();
+    if (!from || !to) return $('error').textContent = '두 분의 이름을 입력해 주세요.';
+    if (selected.length !== 3) return $('error').textContent = '고명 세 가지를 골라주세요.';
+    refresh();
+    url = link('bok-gift',[from,to,selected,note.value.trim()]);
+    $('preview').href = $('url').value = url;
+    $('summary').textContent = to + '께\n' + note.value + '\n' + from + ' 드림';
+    form.hidden = true;
+    $('ready').hidden = false;
+    $('ready').querySelector('h2').focus();
+    $('url').hidden = true;
+    $('status').textContent = '링크를 가진 사람은 이름과 덕담을 볼 수 있어요.';
+    if (location.protocol === 'file:') {
+      $('copy').hidden = $('share').hidden = true;
+      $('status').textContent = '로컬 미리보기입니다. 배포 후 링크를 공유할 수 있어요.';
+    }
+  };
+  $('edit').onclick = () => { $('ready').hidden = true; form.hidden = false; sender.focus(); };
+  $('copy').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      $('status').textContent = '복사했어요. 카카오톡 대화방에 붙여넣으세요.';
+    } catch {
+      $('url').hidden = false;
+      $('url').select();
+      $('status').textContent = '선택된 링크를 복사해 보내세요.';
+    }
+  };
+  $('share').hidden = !navigator.share;
+  $('share').onclick = async () => {
+    try { await navigator.share({title:'새해 떡국이 도착했어요',url}); }
+    catch (err) { if (err.name !== 'AbortError') $('copy').click(); }
+  };
+}
+
+function openCard() {
+  $('again').href = page('bok');
+  if (!card) {
+    $('message').textContent = '연하장 링크가 잘렸거나 올바르지 않아요.';
+    $('again').hidden = false;
+    return;
+  }
+  const {from,to,ids,note} = card;
+  $('title').textContent = to + '께';
+  $('message').textContent = from + ' 님이 떡국을 끓였어요.';
+  $('lid').setAttribute('aria-hidden','true');
+  $('eat').hidden = $('lid').hidden = false;
+  let step = -1;
+  $('eat').onclick = () => {
+    if (step === -1) $('lid').classList.add('open');
+    else if (step < 3) {
+      const [icon,name,meaning,wish] = toppings[ids[step]];
+      $('wish').textContent = icon + ' ' + name + ' 한 숟갈 · ' + meaning;
+      $('letter').textContent = wish + '!';
+    } else {
+      $('eat').hidden = true;
+      $('wish').textContent = '새해 복 많이 받으세요!';
+      $('letter').textContent = note + '\n— ' + from + ' 드림';
+      $('reply').href = link('bok',[from,to,ids,note]);
+      $('end').hidden = $('again').hidden = false;
+      $('reply').focus();
+      return;
+    }
+    $('eat').textContent = ['첫 숟갈 뜨기','두 번째 숟갈 뜨기','마지막 숟갈 뜨기','편지 읽기'][++step];
+  };
+}

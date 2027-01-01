@@ -1,0 +1,67 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100svh;display:grid;align-content:center;color:#3a241d;font:16px/1.55 "Pretendard","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;background:radial-gradient(ellipse at 50% 50%,#fffdf5 25%,#f9eedb)}
+main{width:min(1050px,94%);margin:32px auto;display:grid;grid-template-columns:1.12fr 1fr;gap:6%;align-items:center}
+header,footer,#ready{text-align:center}
+.year{display:flex;align-items:center;justify-content:center;gap:14px;color:#9c3220;font:bold 16px Georgia,serif;letter-spacing:3px}
+.year:before,.year:after{content:"";background:#c79853;width:46px;height:1px}
+h1,h2,p{margin:0}
+h1{font:900 clamp(38px,5vw,64px)/1.3 "Batang","바탕",serif;letter-spacing:-.065em;margin:12px auto 6px}
+header p{color:#745343}
+.art{position:relative;margin:8px auto 0;width:100%}
+img{width:100%;display:block;aspect-ratio:1.5}
+section{background:#fffdf8;border:1px solid #e8d7ba;box-shadow:0 12px 42px #6d3c1910;border-radius:24px;padding:32px}
+.names,.line,h2{display:flex;justify-content:space-between;gap:12px;align-items:center}
+label,h2{font-weight:700;font-size:16px}
+input,textarea,button,a{font:inherit;color:inherit}
+input,textarea{width:100%;background:white;border:1px solid #ddcebc;border-radius:10px;padding:10px 12px;margin-top:7px;font-weight:400}
+textarea{display:block;resize:vertical;min-height:80px}
+button,a{cursor:pointer;border:none;background:none;text-decoration:none;display:inline-block;padding:0}
+button:focus-visible,a:focus-visible,textarea:focus,input:focus{outline:3px solid #b96b35;outline-offset:2px}
+h2,.line{margin-top:22px}
+small,#preset,#edit,#preview{color:#a83420;font-size:14px}
+#choices{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+#choices button{position:relative;padding:9px 0;border:1px solid #eadbc5;background:#fffaf0;border-radius:12px;font-size:15px;font-weight:bold}
+#choices span,#choices em{display:block;font-size:26px}
+#choices em{font:normal 12px/1.6 sans-serif;color:#745343}
+#choices button[aria-pressed=true]{border-color:#b53422;color:#a22415;background:#fff0e4;box-shadow:inset 0 0 0 1px}
+#choices button[aria-pressed=true]:after{content:"✓";position:absolute;right:2px;top:-5px;background:#ae3020;color:white;border-radius:50%;width:20px;font-size:13px}
+button:disabled{opacity:.55;cursor:default}
+.primary,.secondary{display:block;width:100%;border-radius:13px;padding:14px 8px;font-weight:bold;margin-top:20px}
+.primary{background:#b32f1f;color:#fffaf0;font-size:18px}
+.primary span{margin-left:8px}
+.primary:hover{background:#922215}
+.secondary{margin-top:10px;border:1px solid #cfb79a}
+footer{font-size:13px;color:#80604d;padding:0 0 20px}
+footer a:hover,#preview:hover,#edit:hover{text-decoration:underline}
+[role=status]:not(:empty){margin-top:12px;font-size:14px;color:#92342a;text-align:center}
+#ready h2,.gift h2{display:block;font:700 24px/1.45 Batang,serif}
+#summary,#letter{white-space:pre-line;line-height:1.8;margin:12px 0}
+#preview,#edit{margin:18px 12px 0}
+.gift main{display:block;max-width:430px;padding:0 12px}
+.gift .art{max-width:350px;overflow:hidden}
+.gift h1{font-size:38px}
+#lid{position:absolute;inset:9% 17% 41%;border-radius:50%;background:radial-gradient(ellipse,#ad2b1c 49%,#dd5838 57%,#952114 65%,#f8c278 66%,#8c2514 69%);box-shadow:0 6px 5px #51150966;display:grid;place-items:center;color:#ffdb92;font:bold 38px serif;transition:transform .65s,opacity .6s}
+.open{transform:translateY(-100%) rotate(-18deg);opacity:0}
+@media(max-width:800px){
+main{display:block;width:min(94%,480px);margin:22px auto 18px}
+.art{width:min(68%,280px);margin-top:0}
+h1{margin:6px auto 2px}
+header p{font-size:14px}
+section{padding:18px 15px;border-radius:18px;margin-top:8px}
+h2,.line,.primary{margin-top:15px}
+.names{gap:8px}
+#choices{gap:4px}
+#choices button{padding:5px 0}
+#choices span{font-size:23px}
+.year{font-size:14px}
+.gift .art{width:100%}
+}
+@media(prefers-reduced-motion:reduce){#lid{transition:none}}
+@media(max-width:480px){
+body:not(.gift) main{margin-top:14px}
+body:not(.gift) .art{width:56%}
+body:not(.gift) h1{font-size:34px}
+section{padding:14px 12px}
+textarea{min-height:68px}
+}
