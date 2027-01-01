@@ -11,3 +11,6 @@ pos-kr / porcupinefish / chuljongh/new-year-greeting-promo / 50e8602
 cf1c61f origin/main 푸시. Vercel pos-kr F2hQDWWCcNvm4RVPydVdN2mcZFV5, pos-kr-cafe BpAtSYzDGvhfjcQvgbcivdh1c1J4 접수.
 cf1c61f 운영 배포 두 건 성공. 6개 공개 파일 일치, 이태아 님께와 자동 재생 전후 숟가락 숨김, 김 대비 확인.
 후속 연출 요청. 김을 화면 상단까지 확장하고 숟가락에 국물 입수와 떡 뜨기, 들어 올리는 곡선 동작 추가. 수신 및 제작 화면 확인 후 운영 반영.
+1bea15a origin/main 반영. Vercel pos-kr 8MCHBuRVyuBR5Ufj1sEDkyqroY2U, pos-kr-cafe 743W3tPq6xbnLLeNejhz9epEA9DJ 접수.
+1bea15a Vercel 두 건 성공. 공개 파일 7개 일치. 제작·수신 화면 상단까지 김 영역 확장 및 운영 자동 재생 숟가락 애니메이션 동작 확인.
+제작 페이지 하단 문구만 100% 모바일 QR 식수관리 pos.kr로 교체. 기존 링크 유지, origin/main Vercel 반영 예정.
