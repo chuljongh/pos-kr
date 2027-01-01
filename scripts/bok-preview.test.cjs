@@ -39,6 +39,9 @@ test('remember only the sender across visits and reuse the current card for anot
   next.sender.value = '';
   next.sender.oninput();
   assert.equal(visit().sender.value,'');
+  const groupReply = visit('#' + token(JSON.stringify(['봄','우리 가족',[0,1,2],'새해 복 많이 받으세요'])));
+  assert.equal(groupReply.sender.value,'');
+  assert.equal(groupReply.recipient.value,'봄');
 });
 
 function render(to) {
@@ -56,7 +59,7 @@ function render(to) {
 const token = label => Buffer.from(label).toString('base64url');
 
 test('each recipient gets the same personalized HTML and social titles', () => {
-  for (const label of ['하늘 님께','김 사장님께']) {
+  for (const label of ['하늘 님께','김 사장님께','우리 가족에게','동창 여러분께']) {
     const html = render(token(label));
     const title = label + ' 새해 떡국이 도착했어요';
     assert.ok(html.includes('<title>' + title + '</title>'));
@@ -94,6 +97,13 @@ test('native sharing uses title and URL, copy keeps the entire message and link'
   };
   elements.maker = {elements: {sender: {value:'하늘'},recipient: {value:'별님'}}};
   vm.runInNewContext(source,sandbox);
+  for (const [input,expected] of [
+    ['이태아','이태아 님께'],['김 사장님','김 사장님께'],['우리 가족','우리 가족에게'],
+    ['우리 가족에게','우리 가족에게'],['동창 여러분','동창 여러분께'],
+    ['친구들','친구들에게'],['사장님들','사장님들께'],['새봄 동창회','새봄 동창회 여러분께']
+  ]) {
+    assert.equal(sandbox.greeting(input),expected);
+  }
   for (const b of elements.choices.children.slice(0,3)) b.onclick();
   for (let i = 0; i < 4; i++) {
     if (i === 3) {

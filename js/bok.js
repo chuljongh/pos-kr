@@ -44,9 +44,18 @@ function readCard() {
   } catch { return; }
 }
 window.addEventListener('hashchange', () => location.reload());
+function addressee(name) {
+  return name.replace(/(에게|께)$/, '').trim() || name;
+}
+function groupEnding(person) {
+  if (/(여러분|분들|님들|임직원|일동)$/.test(person)) return '께';
+  if (/(동창회|동문회|동호회|모임|팀|총무부|영업부)$/.test(person)) return ' 여러분께';
+  if (/(가족|식구|모두|친구들|동료들|동창들|동문들|식구들|가족들|멤버들|팀원들)$/.test(person)) return '에게';
+  return '';
+}
 function greeting(name) {
-  const person = name.replace(/께$/, '').trim() || name;
-  return person + (person.endsWith('님') ? '께' : ' 님께');
+  if (/(에게|께)$/.test(name)) return name;
+  return name + (groupEnding(name) || (name.endsWith('님') ? '께' : ' 님께'));
 }
 const card = readCard();
 if ($('maker')) createCard();
@@ -92,7 +101,8 @@ function createCard() {
   });
   const transfer = card && location.hash.startsWith('#send=');
   if (card) {
-    sender.value = transfer ? card.from : (sender.value || card.to);
+    const addressed = addressee(card.to);
+    sender.value = transfer ? card.from : (sender.value || (groupEnding(addressed) ? '' : addressed));
     recipient.value = transfer ? card.to : card.from;
     selected = card.ids;
     note.value = transfer ? card.note : '떡국 잘 먹었습니다. 보내주신 복에 제 마음까지 더해 돌려드려요!';
@@ -279,7 +289,7 @@ function openCard() {
       $('wish').textContent = '새해 복 많이 받으세요!';
       $('letter').textContent = note + '\n— ' + from + ' 드림';
       $('reply').href = link('bok',[from,to,ids,note]);
-      $('end').hidden = $('again').hidden = false;
+      $('again').hidden = $('reply').hidden = false;
       if (!reduced.matches) {
         const shift = top - art.getBoundingClientRect().top;
         art.parentElement.animate([{transform:'translateY(' + shift + 'px)'},{transform:'none'}],

@@ -62,3 +62,6 @@ pos-kr-bok-2027.choi31190.workers.dev 배포 f89275fb-08a4-4692-b96b-a7cf6773ad5
 5a7038e push 완료. ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/F9eoozgrtce6Mf2LAgovjHMjLB7G"] ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/GZo5FWpJufoCwNaXxodFSsftfzrs"]
 5a7038e 두 배포 성공. 제작·수신 v19 및 공개 JS 일치. 운영 값 GET으로 777,777 확인. 777,778과 777,779 증가 포함 11건 통과.
 보내는 분 이름만 브라우저에 자동 저장하고 재방문·답례에 사용. 다른 분께 보낼 때 받는 분만 새로 입력하도록 지원. 검증 후 운영 반영 예정.
+02238c9 push 완료. ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/JC57SyyoMrQEEw8iPtK9vYYgLr92"] ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/3N5kpZR4aDqo4h8Xvf1ejbpGXAC4"]
+02238c9 Vercel 두 건 성공. 운영 /bok HTML·JS·CSS 일치 확인.
+사이트 자체 확산 개선 승인. 새 선물 버튼 우선, 답례 보조, 개인과 단체 호칭 구분 및 단체 답례 시 발신자 처리. 검증 후 운영 반영 예정.
