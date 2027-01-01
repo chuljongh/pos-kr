@@ -1,4 +1,5 @@
 # 2027-01-01 새해 복 한 그릇
+후속 요청. 수신 연하장을 열면 별도 조작 없이 자동 재생. 일시 정지·수동 넘기기 보존. 기존 및 새 링크 확인 후 운영 반영 예정.
 사용자 요청에 따라 최초 834ef07의 제목·URL 공유 방식과 미지원 기기 숨김 복원. 개인화 제목 및 별도 복사 유지. 테스트 후 운영 반영 예정.
 후속 요청. 공유하기와 복사하기 2개로 통합하고 양쪽 모두 인사말 뒤에 링크를 기본 포함. 테스트 후 origin/main 반영 예정.
 문자 링크 미리보기 제목 개인화 요청. 받는 분 호칭만 서버에서 렌더링하고 본문·발신인은 fragment 유지. 기존 링크 호환 확인 후 origin/main 운영 반영 예정.
@@ -40,3 +41,5 @@ e074996 양쪽 Vercel 성공. 운영 HTML 일치. Gemini v9 보고 수신. 이�
 586c4e6 push 완료. ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/8uQ2Ky5PHKfoTRhXaenn8GCZFZLc"] ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/2QGpiYX1W7eHC8mg6dnVicSXxLbB"]
 586c4e6 운영 HTML·JS 일치. 미지원 숨김, 지원 모의 제목·URL 호출 1회 및 복사 독립 확인. 휴대폰 실측 미실시. ["Vercel – pos-kr","success"] ["Vercel – pos-kr-cafe","success"]
 카카오톡 인앱 수신 후 새로 만들기에서 공유 버튼 소실 제보. 운영 수신 링크 경로 재현 및 공유 버튼 유지·외부 브라우저 이어가기 확인 후 운영 수정 예정.
+3a030b6 push 완료. ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/4SmBwq2dhpJ1kFPw6YnNH6Dqui84"] ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/4mafaMnHfodGGjwEXW3m5MCkU7R5"]
+3a030b6 Vercel 두 건 성공. 운영 제작 HTML 및 JS 일치. 오르카 수신 → 나도 만들기 → 고명 3개 → 완성 경로에서 공유와 복사 둘 다 표시 확인. 카카오톡 앱 실행은 미검증.

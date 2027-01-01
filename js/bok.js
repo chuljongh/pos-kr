@@ -219,7 +219,7 @@ function openCard() {
   $('lid').onclick = () => { $('eat').focus({preventScroll:true}); $('eat').click(); };
   const eat = $('eat'), play = $('play');
   eat.hidden = $('lid').hidden = play.hidden = false;
-  let step = -1, timer;
+  let step = -1, timer, userControlled = false;
   function pause() {
     clearTimeout(timer);
     timer = undefined;
@@ -232,11 +232,26 @@ function openCard() {
     timer = setTimeout(nextScene, step === 0 ? 2200 : 3300);
   }
   play.onclick = () => {
+    userControlled = true;
     if (timer !== undefined) return pause();
     play.textContent = 'Ⅱ 일시 정지';
     nextScene();
   };
-  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  // Wait for the artwork and the first visible frame, including background tabs.
+  let loaded = false;
+  function startWhenVisible() {
+    if (!loaded || document.hidden || userControlled || step !== -1 || timer !== undefined) return;
+    play.textContent = 'Ⅱ 일시 정지';
+    timer = setTimeout(nextScene, 700);
+  }
+  window.addEventListener('load', () => {
+    loaded = true;
+    startWhenVisible();
+  }, {once:true});
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pause();
+    else startWhenVisible();
+  });
   eat.onclick = () => { pause(); advance(); };
   function advance() {
     const art = document.querySelector('.art');
@@ -267,7 +282,7 @@ function openCard() {
       $('letter').textContent = note + '\n— ' + from + ' 드림';
       $('reply').href = link('bok',[from,to,ids,note]);
       $('end').hidden = $('again').hidden = false;
-      $('reply').focus({preventScroll:true});
+      if (timer === undefined) $('reply').focus({preventScroll:true});
       if (!reduced.matches) $('letter').animate([{opacity:0},{opacity:1}],{duration:850});
     }
     if (!eat.hidden) eat.textContent = ['첫 숟갈 뜨기','두 번째 숟갈 뜨기','마지막 숟갈 뜨기','편지 읽기'][++step];
