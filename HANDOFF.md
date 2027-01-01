@@ -14,3 +14,6 @@ cf1c61f 운영 배포 두 건 성공. 6개 공개 파일 일치, 이태아 님�
 1bea15a origin/main 반영. Vercel pos-kr 8MCHBuRVyuBR5Ufj1sEDkyqroY2U, pos-kr-cafe 743W3tPq6xbnLLeNejhz9epEA9DJ 접수.
 1bea15a Vercel 두 건 성공. 공개 파일 7개 일치. 제작·수신 화면 상단까지 김 영역 확장 및 운영 자동 재생 숟가락 애니메이션 동작 확인.
 제작 페이지 하단 문구만 100% 모바일 QR 식수관리 pos.kr로 교체. 기존 링크 유지, origin/main Vercel 반영 예정.
+afbd115 push 완료. ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/nUWHWipRzSra45u52MGfes7rStaN"] ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/2Rz7s94Q3aKaREYymKgQ6qvcJFyV"]
+afbd115 Vercel 두 건 성공. 운영 /bok 하단 링크 문구 및 연결 주소 일치. 홈페이지 HTTP 200 확인.
+자동 인사말 쓰기 고정 버튼과 고명별 문구 3종 순환 적용. 제작 페이지 확인 후 origin/main 배포 예정.

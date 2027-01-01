@@ -39,7 +39,15 @@ function createCard() {
   const form = $('maker'), note = $('note');
   const {sender,recipient} = form.elements;
   let selected = [], automatic = true;
-  const preset = '지난 한 해 저희 식당을 찾아주셔서 감사합니다. 새해에도 정성 담은 한 끼로 보답하겠습니다.';
+  let suggestion = null;
+  function greetingText() {
+    const wishes = selected.length ? selected.map(i => toppings[i][2]).join(', ') : '건강과 행복';
+    return [
+      wishes + ' 가득한 한 해 보내세요!',
+      '따뜻한 떡국 한 그릇에 ' + wishes + ' 듬뿍 담아 보내요. 새해 복 많이 받으세요!',
+      '새해에는 ' + wishes + ' 모두 곁에 머물길 바랍니다.'
+    ][suggestion ?? 0];
+  }
   function refresh() {
     [...$('choices').children].forEach((b,i) => {
       b.setAttribute('aria-pressed', selected.includes(i));
@@ -47,8 +55,7 @@ function createCard() {
     });
     $('count').textContent = selected.length + ' / 3';
     $('error').textContent = '';
-    if (automatic) note.value = selected.length === 3 ?
-      selected.map(i => toppings[i][2]).join(', ') + ' 가득한 한 해 보내세요!' : '';
+    if (automatic) note.value = selected.length === 3 || suggestion !== null ? greetingText() : '';
   }
   toppings.forEach(([icon,name,meaning],i) => {
     const b = document.createElement('button');
@@ -72,9 +79,8 @@ function createCard() {
   refresh();
   note.oninput = () => { automatic = !note.value.trim(); };
   $('preset').onclick = () => {
-    automatic = !automatic && note.value === preset;
-    if (!automatic) note.value = preset;
-    $('preset').textContent = automatic ? '식당 인사말 쓰기' : '자동 덕담 쓰기';
+    suggestion = ((suggestion ?? 0) + 1) % 3;
+    automatic = true;
     refresh();
   };
   let url;
