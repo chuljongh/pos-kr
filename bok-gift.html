@@ -10,27 +10,28 @@
 <meta name="twitter:title" content="새해 떡국이 도착했어요">
 <meta property="og:image" content="https://pos.kr/images/bok.webp">
 <meta property="og:description" content="열면 따뜻한 떡국과 새해 덕담이 펼쳐져요.">
-<link rel="stylesheet" href="css/bok.css?v=steam4">
-<script defer src="js/bok-steam.js?v=4"></script>
-<script defer src="js/bok.js?v=14"></script>
+<link rel="stylesheet" href="css/bok.css?v=flow15">
+<script defer src="js/bok-steam.js?v=15"></script>
+<script defer src="js/bok.js?v=15"></script>
 </head>
 <body class="gift">
 <main>
-<header aria-live="polite">
+<header>
 <div class="year">2027 정미년</div>
 <h1 id="title">새해 복 한 그릇</h1>
 <p id="message"></p>
 <div class="art">
 <img src="images/bok-bowl.webp" alt="새해 떡국">
 <div id="resting-spoon" aria-hidden="true"></div>
-<button id="lid" aria-label="떡국 뚜껑 열기" hidden></button>
+<div id="lid" aria-hidden="true" hidden></div>
 <div id="ripple" aria-hidden="true"></div>
 <div id="spoon" aria-hidden="true"><div id="bite"></div></div>
 </div>
-<h2 id="wish"></h2>
+<div id="captions" aria-live="polite" aria-atomic="true" hidden>
+<h2 id="wish">새해 복 한 그릇</h2>
 <p id="letter"></p>
-<button class="primary" id="eat" hidden>뚜껑 열기</button>
-<button id="play" hidden>▶ 자동 재생</button>
+</div>
+<button id="play" hidden>Ⅱ 일시정지</button>
 <div id="end" hidden>
 <p>오늘의 식수 +1명</p>
 <a class="primary" id="reply">답례 떡국 보내기</a>

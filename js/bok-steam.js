@@ -68,12 +68,12 @@
     ctx.stroke();
   }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame, last = -100;
+  let frame, last = -100, stoppedAt, pausedTime = 0;
   function paint(now) {
     frame = requestAnimationFrame(paint);
     if (now - last < 40) return;
     last = now;
-    const t = now / 1000;
+    const t = (now - pausedTime) / 1000;
     ctx.clearRect(-120,ceiling,720,224-ceiling);
     shimmer(151,155,t*.53);
     shimmer(304,168,t*.62+.5);
@@ -82,11 +82,20 @@
   }
   function sync() {
     cancelAnimationFrame(frame);
+    if (art.classList.contains('paused') || document.hidden) {
+      stoppedAt ??= performance.now();
+      return;
+    }
+    if (stoppedAt !== undefined) {
+      pausedTime += performance.now() - stoppedAt;
+      stoppedAt = undefined;
+    }
     ctx.clearRect(-120,ceiling,720,224-ceiling);
-    if (document.hidden || reduced.matches || (lid && !lid.classList.contains('open'))) return;
+    if (reduced.matches || (lid && !lid.classList.contains('open'))) return;
     frame = requestAnimationFrame(paint);
   }
   if (lid) new MutationObserver(sync).observe(lid,{attributes:true,attributeFilter:['class']});
+  if (lid) new MutationObserver(sync).observe(art,{attributes:true,attributeFilter:['class']});
   reduced.addEventListener('change',sync);
   document.addEventListener('visibilitychange',sync);
   sync();

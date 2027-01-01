@@ -56,8 +56,11 @@ header :is(.year,h1,p){position:relative;z-index:3}
   @keyframes warmth{from{opacity:.45}to{opacity:1}}
 }
 .gift h1{font-size:38px}
-#play{color:#973425;padding:12px 20px;font-size:15px;font-weight:bold}
-#eat:disabled{opacity:1}
+#captions{display:grid;align-content:center;min-height:112px;margin:16px 0 8px}
+#captions h2{margin:0}
+#captions p{margin:9px 0 0}
+#captions p:empty{display:none}
+#play{color:#973425;padding:10px 22px;font-size:15px;font-weight:bold;border:1px solid #dbbaa1;border-radius:24px;min-width:130px}
 #lid{z-index:1}
 #lid{position:absolute;inset:0 16% 40% 14%;background:url(../images/bok-lid.svg) center/100% 100% no-repeat;filter:drop-shadow(0 5px 4px #49190566);transform-origin:75% 54%;border-radius:50%}
 #lid.open{opacity:0;pointer-events:none}
