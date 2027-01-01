@@ -4,6 +4,43 @@ const preview = require('../api/bok-card.js');
 const { readFileSync } = require('node:fs');
 const vm = require('node:vm');
 
+test('remember only the sender across visits and reuse the current card for another recipient', () => {
+  const source = readFileSync(require.resolve('../js/bok.js'), 'utf8');
+  const values = new Map();
+  const localStorage = {
+    getItem:key=>values.get(key), setItem:(key,value)=>values.set(key,value),
+    removeItem:key=>values.delete(key)
+  };
+  function visit(hash = '') {
+    const sender = {value:'',maxLength:16}, recipient = {value:'',focus() {}};
+    const elements = {maker:{elements:{sender,recipient}},choices:{append(){},children:[]}};
+    vm.runInNewContext(source, {
+      URL, TextEncoder, TextDecoder, btoa, atob, localStorage,
+      location:new URL('https://pos.kr/bok' + hash), history:{replaceState() {}},
+      window:{addEventListener() {}},
+      document:{createElement:()=>({}),getElementById:id=>elements[id] ??= {}}
+    });
+    return {sender,recipient,elements};
+  }
+  const first = visit();
+  first.sender.value = '하늘';
+  first.sender.oninput();
+  first.recipient.value = '별님';
+  first.elements.another.onclick();
+  assert.equal(first.recipient.value,'');
+  assert.equal(first.sender.value,'하늘');
+  assert.deepEqual([...values.values()],['하늘']);
+  const next = visit();
+  assert.equal(next.sender.value,'하늘');
+  assert.equal(next.recipient.value,'');
+  const reply = visit('#' + token(JSON.stringify(['봄','친구',[0,1,2],'복 많이 받으세요'])));
+  assert.equal(reply.sender.value,'하늘');
+  assert.equal(reply.recipient.value,'봄');
+  next.sender.value = '';
+  next.sender.oninput();
+  assert.equal(visit().sender.value,'');
+});
+
 function render(to) {
   let html;
   const headers = {};

@@ -40,7 +40,8 @@ footer a:hover,#preview:hover,#edit:hover{text-decoration:underline}
 [role=status]:not(:empty){margin-top:12px;font-size:14px;color:#92342a;text-align:center}
 #ready h2,.gift h2{display:block;font:700 24px/1.45 Batang,serif}
 #summary,#letter{white-space:pre-line;line-height:1.8;margin:12px 0}
-#preview,#edit{margin:18px 12px 0}
+#ready :is(#preview,#edit,#another){margin:12px 6px 0;padding:6px 0;color:#a83420;font-size:14px}
+#another:hover{text-decoration:underline}
 .gift main{display:block;max-width:430px;padding:0 12px}
 .gift .art{max-width:350px}
 html{overflow-x:hidden}

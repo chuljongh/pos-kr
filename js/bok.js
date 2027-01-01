@@ -55,6 +55,19 @@ else openCard();
 function createCard() {
   const form = $('maker'), note = $('note');
   const {sender,recipient} = form.elements;
+  const senderKey = 'bok.sender';
+  try {
+    const saved = localStorage.getItem(senderKey);
+    if (saved && saved.length <= sender.maxLength) sender.value = saved;
+  } catch { /* Storage may be disabled in an in-app browser. */ }
+  // Only user edits persist. A name supplied by a card link must not change the default.
+  sender.oninput = () => {
+    try {
+      const name = sender.value.trim();
+      if (name) localStorage.setItem(senderKey,name);
+      else localStorage.removeItem(senderKey);
+    } catch { /* The current form still works without storage. */ }
+  };
   let selected = [], automatic = true;
   let suggestion = null;
   function refresh() {
@@ -79,7 +92,7 @@ function createCard() {
   });
   const transfer = card && location.hash.startsWith('#send=');
   if (card) {
-    sender.value = transfer ? card.from : card.to;
+    sender.value = transfer ? card.from : (sender.value || card.to);
     recipient.value = transfer ? card.to : card.from;
     selected = card.ids;
     note.value = transfer ? card.note : '떡국 잘 먹었습니다. 보내주신 복에 제 마음까지 더해 돌려드려요!';
@@ -117,11 +130,19 @@ function createCard() {
       $('status').textContent = '로컬 미리보기입니다. 배포 후 링크를 공유할 수 있어요.';
     }
   };
-  $('edit').onclick = () => {
+  function showForm() {
     if (location.hash.startsWith('#send=')) history.replaceState(null,'',location.pathname);
     $('ready').hidden = true;
     form.hidden = false;
+  }
+  $('edit').onclick = () => {
+    showForm();
     sender.focus();
+  };
+  $('another').onclick = () => {
+    showForm();
+    recipient.value = '';
+    recipient.focus();
   };
   async function copyMessage() {
     $('copyText').hidden = true;

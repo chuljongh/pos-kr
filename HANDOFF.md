@@ -59,3 +59,6 @@ pos-kr-bok-2027.choi31190.workers.dev 배포 f89275fb-08a4-4692-b96b-a7cf6773ad5
 고명 재물·사랑 이모티콘을 돈주머니와 빨간 하트로 변경. 기존 고명 이름 및 덕담 유지. 운영 반영 예정.
 47ff13d push 완료. ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/2LqtYsvPgonqd1g4E1DhBoYELPXA"] ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/4KFDKzYkCkm6zxsSdwiqf8bDKxZ7"]
 47ff13d Vercel 두 건 성공. 제작·수신 공유 JS v18 일치, 운영 고명 재물 돈주머니 및 사랑 빨간 하트 확인. 회귀 11건 통과.
+5a7038e push 완료. ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/F9eoozgrtce6Mf2LAgovjHMjLB7G"] ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/GZo5FWpJufoCwNaXxodFSsftfzrs"]
+5a7038e 두 배포 성공. 제작·수신 v19 및 공개 JS 일치. 운영 값 GET으로 777,777 확인. 777,778과 777,779 증가 포함 11건 통과.
+보내는 분 이름만 브라우저에 자동 저장하고 재방문·답례에 사용. 다른 분께 보낼 때 받는 분만 새로 입력하도록 지원. 검증 후 운영 반영 예정.
