@@ -2,6 +2,9 @@
   const counter = document.querySelector('.bokTotal');
   if (!counter || location.origin !== 'https://pos.kr') return;
   const number = counter.querySelector('strong');
+  // The campaign restarted at 777,777 when the stored event count was 14.
+  const startingBowls = 777_777;
+  const eventsAtRestart = 14;
   let latest = -1;
 
   async function update(increment) {
@@ -14,7 +17,8 @@
       const {total} = await response.json();
       if (!Number.isSafeInteger(total) || total <= latest) return;
       latest = total;
-      number.textContent = total.toLocaleString('ko-KR');
+      const bowls = startingBowls + Math.max(0, total - eventsAtRestart);
+      number.textContent = bowls.toLocaleString('ko-KR');
       counter.hidden = false;
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       number.animate([{transform:'translateY(6px)', opacity:.2},{transform:'none', opacity:1}],{duration:450});

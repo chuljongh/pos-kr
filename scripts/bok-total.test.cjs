@@ -37,9 +37,12 @@ test('opening and completing each increment, polls only read and stale responses
   maker.submit();
   context.poll();
   assert.deepEqual(requests.map(r=>r.options.method),['POST','POST','GET']);
-  for (const i of [1,2,0]) {
-    requests[i].resolve({ok:true,json:()=>({total:[1,2,3][i]})});
+  context.poll();
+  for (const [i,total,expected] of [
+    [0,14,'777,777'], [1,15,'777,778'], [3,16,'777,779'], [2,15,'777,779']
+  ]) {
+    requests[i].resolve({ok:true,json:()=>({total})});
     await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(number.textContent,expected);
   }
-  assert.equal(number.textContent,'3');
 });

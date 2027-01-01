@@ -1,4 +1,5 @@
 # 2027-01-01 새해 복 한 그릇
+사용자 요청. 기존 누적 14를 기준으로 777,777그릇에서 시작. 저장된 방문·완성 횟수는 보존하고 화면 표시만 조정, 검증 후 운영 반영 예정.
 후속 요청. 수신 연하장을 열면 별도 조작 없이 자동 재생. 일시 정지·수동 넘기기 보존. 기존 및 새 링크 확인 후 운영 반영 예정.
 사용자 요청에 따라 최초 834ef07의 제목·URL 공유 방식과 미지원 기기 숨김 복원. 개인화 제목 및 별도 복사 유지. 테스트 후 운영 반영 예정.
 후속 요청. 공유하기와 복사하기 2개로 통합하고 양쪽 모두 인사말 뒤에 링크를 기본 포함. 테스트 후 origin/main 반영 예정.
@@ -56,3 +57,5 @@ pos-kr-bok-2027.choi31190.workers.dev 배포 f89275fb-08a4-4692-b96b-a7cf6773ad5
 17ee7ac push 완료. ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/E5daeCHgTShsS2n3SaFkAJjM4xot"] ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/HnE7jzUqQVJbswibLNR8yLrSZNHi"]
 17ee7ac Vercel 두 배포 성공. 운영 제작 화면 2 → 완성 3 → 링크 열기 4 → 20초 자동 조회 4 → 새로고침 5 확인. 이번 운영 확인도 누적 포함. 개별 이벤트 기록 없음.
 고명 재물·사랑 이모티콘을 돈주머니와 빨간 하트로 변경. 기존 고명 이름 및 덕담 유지. 운영 반영 예정.
+47ff13d push 완료. ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/2LqtYsvPgonqd1g4E1DhBoYELPXA"] ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/4KFDKzYkCkm6zxsSdwiqf8bDKxZ7"]
+47ff13d Vercel 두 건 성공. 제작·수신 공유 JS v18 일치, 운영 고명 재물 돈주머니 및 사랑 빨간 하트 확인. 회귀 11건 통과.
