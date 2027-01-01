@@ -53,3 +53,6 @@ e074996 양쪽 Vercel 성공. 운영 HTML 일치. Gemini v9 보고 수신. 이�
 80dcc0b 운영 두 배포 성공. 두 연하장 주소 v16, JS·CSS 일치, 390px 화면 고명 16px·덕담 34px·4.7초 이동 확인.
 최종 요청. 연하장 방문/새로고침/완성 시 각각 +1. 이름이나 덕담 없이 전체 합계 하나만 기록. 별도 Cloudflare Worker pos-kr-bok-2027 신규 배포 후 Vercel 연결 예정. 배포 도구 캐시 경로 C:/Users/인포시즈/orca/workspaces/pos-kr/porcupinefish/.wrangler 및 bok-counter/.wrangler 정리 예정.
 pos-kr-bok-2027.choi31190.workers.dev 배포 f89275fb-08a4-4692-b96b-a7cf6773ad55 완료.
+17ee7ac push 완료. ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/E5daeCHgTShsS2n3SaFkAJjM4xot"] ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/HnE7jzUqQVJbswibLNR8yLrSZNHi"]
+17ee7ac Vercel 두 배포 성공. 운영 제작 화면 2 → 완성 3 → 링크 열기 4 → 20초 자동 조회 4 → 새로고침 5 확인. 이번 운영 확인도 누적 포함. 개별 이벤트 기록 없음.
+고명 재물·사랑 이모티콘을 돈주머니와 빨간 하트로 변경. 기존 고명 이름 및 덕담 유지. 운영 반영 예정.
