@@ -92,48 +92,46 @@ function createCard() {
     automatic = true;
     refresh();
   };
-  let url, shareTitle, message;
+  let shareText;
   form.onsubmit = e => {
     e.preventDefault();
     const from = sender.value.trim(), to = recipient.value.trim();
     if (!from || !to) return $('error').textContent = '두 분의 이름을 입력해 주세요.';
     if (selected.length !== 3) return $('error').textContent = '고명 세 가지를 골라주세요.';
     refresh();
-    url = link('bok-gift',[from,to,selected,note.value.trim()]);
-    shareTitle = greeting(to) + ' 새해 떡국이 도착했어요';
-    message = shareTitle + '\n\n' + note.value.trim() + '\n\n' + from + ' 드림';
+    const url = link('bok-gift',[from,to,selected,note.value.trim()]);
+    const message = greeting(to) + ' 새해 떡국이 도착했어요\n\n' + note.value.trim() + '\n\n' + from + ' 드림';
+    shareText = message + '\n\n' + url;
     $('preview').href = url;
     $('summary').textContent = message;
     form.hidden = true;
     $('ready').hidden = false;
     $('ready').querySelector('h2').focus();
     $('copyText').hidden = true;
-    $('status').textContent = '연하장 링크 미리보기에는 받는 분 이름이 표시돼요.';
+    $('status').textContent = '인사말 아래에 연하장 링크가 함께 들어가요.';
     if (location.protocol === 'file:') {
-      $('copyCard').hidden = $('share').hidden = true;
+      $('copy').hidden = $('share').hidden = true;
       $('status').textContent = '로컬 미리보기입니다. 배포 후 링크를 공유할 수 있어요.';
     }
   };
   $('edit').onclick = () => { $('ready').hidden = true; form.hidden = false; sender.focus(); };
-  async function copyMessage(withLink) {
-    const text = withLink ? message + '\n\n' + url : message;
+  async function copyMessage() {
     $('copyText').hidden = true;
     try {
-      await navigator.clipboard.writeText(text);
-      $('status').textContent = withLink ? '인사말과 연하장 링크를 복사했어요.' : '링크 없이 인사말만 복사했어요. 문자에 붙여넣으세요.';
+      await navigator.clipboard.writeText(shareText);
+      $('status').textContent = '복사했어요. 문자나 카카오톡에 붙여넣으세요.';
     } catch {
-      $('copyText').value = text;
+      $('copyText').value = shareText;
       $('copyText').hidden = false;
       $('copyText').select();
       $('status').textContent = '선택된 내용을 복사해 보내세요.';
     }
   }
-  $('copy').onclick = () => copyMessage(false);
-  $('copyCard').onclick = () => copyMessage(true);
-  $('share').hidden = !navigator.share;
+  $('copy').onclick = copyMessage;
   $('share').onclick = async () => {
-    try { await navigator.share({title:shareTitle,text:message,url}); }
-    catch (err) { if (err.name !== 'AbortError') $('copyCard').click(); }
+    if (!navigator.share) return copyMessage();
+    try { await navigator.share({text:shareText}); }
+    catch (err) { if (err.name !== 'AbortError') return copyMessage(); }
   };
 }
 

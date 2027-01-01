@@ -1,4 +1,5 @@
 # 2027-01-01 새해 복 한 그릇
+후속 요청. 공유하기와 복사하기 2개로 통합하고 양쪽 모두 인사말 뒤에 링크를 기본 포함. 테스트 후 origin/main 반영 예정.
 문자 링크 미리보기 제목 개인화 요청. 받는 분 호칭만 서버에서 렌더링하고 본문·발신인은 fragment 유지. 기존 링크 호환 확인 후 origin/main 운영 반영 예정.
 사용자 배포 요청. origin/main 푸시로 기존 Vercel 운영 배포 후 https://pos.kr/bok 확인 예정.
 pos-kr / porcupinefish / chuljongh/new-year-greeting-promo / 50e8602
@@ -21,3 +22,5 @@ afbd115 Vercel 두 건 성공. 운영 /bok 하단 링크 문구 및 연결 주�
 328f81f push 완료. ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/pqnRorcV5TxKBKKopF71E4dFvpwh"] ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/AqAMZ3aBiKBpoZcaGFTaTKLnQ8ru"]
 운영 HTML·JS 일치, 자동 인사말 쓰기 표시 확인. ["Vercel – pos-kr","success"] ["Vercel – pos-kr-cafe","success"]
 025c66d push 완료. ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/BKsvaEmmhS3k7AiLfxcASqDKmGjn"] ["Vercel – pos-kr-cafe","success","https://vercel.com/chuljongs-projects/pos-kr-cafe/4CW2QBDasab7XwAFLHGcaXvBB6LX"] 후속 요청. 링크 없는 문자 본문 복사와 링크 포함 공유 구분.
+a3807ee push 완료. ["Vercel – pos-kr-cafe","pending","https://vercel.com/chuljongs-projects/pos-kr-cafe/Ft1DSFvX2EE33xpTTMSNyXFi9PDD"] ["Vercel – pos-kr","pending","https://vercel.com/chuljongs-projects/pos-kr/GuDCEJkYCcKSbwfocfUfCLTRoyoM"]
+a3807ee 배포 두 건 성공. 운영 제작 주소와 새 수신 링크 이름·덕담·이미지 확인. 회귀 9건 통과. 실제 문자 전송 미실시.

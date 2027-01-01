@@ -41,7 +41,7 @@ test('names cannot change the HTML structure', () => {
   assert.ok(!html.includes('<b>'));
 });
 
-test('SMS copy is text only, card copy appends a working link with the same greeting', async () => {
+test('share and copy send the same greeting followed by one working link', async () => {
   const source = readFileSync(require.resolve('../js/bok.js'), 'utf8');
   const elements = {};
   function element() {
@@ -66,13 +66,12 @@ test('SMS copy is text only, card copy appends a working link with the same gree
     elements.maker.onsubmit({preventDefault() {}});
     const text = '별님께 새해 떡국이 도착했어요\n\n' + elements.note.value + '\n\n하늘 드림';
     await elements.copy.onclick();
-    assert.equal(copied, text);
-    await elements.copyCard.onclick();
+    assert.equal(elements.summary.textContent, text);
     const url = elements.preview.href;
     assert.equal(copied, text + '\n\n' + url);
     await elements.share.onclick();
-    assert.equal(shared.text, text);
-    assert.equal(shared.url, url);
+    assert.equal(shared.text, copied);
+    assert.equal(shared.url, undefined);
     sandbox.location = new URL(url);
     assert.equal(vm.runInNewContext('readCard().note',sandbox), elements.note.value);
     assert.ok(render(sandbox.location.searchParams.get('to')).includes('<title>별님께 새해 떡국이 도착했어요</title>'));
